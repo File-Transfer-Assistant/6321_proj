@@ -1,0 +1,22 @@
+module v_sram_A_wrapper (
+    clk, rst_n, write_en, read_en, do_read, do_write, read_valid
+);
+
+    input logic clk;
+    input logic rst_n;
+    input logic write_en;
+    input logic read_en;
+    input logic do_read;
+    input logic do_write;
+    input logic read_valid;
+
+//Assertion
+a_read_valid: assert property (@(posedge clk) disable iff(!rst_n) (read_en && !write_en) |=> read_valid);
+a_write: assert property (@(posedge clk) disable iff(!rst_n) (!read_en && write_en) |=> !read_valid);
+a_conflict: assert property (@(posedge clk) disable iff(!rst_n) (read_en && write_en) |-> (!do_read && !do_write));
+
+//Coverage
+c_read: cover property (@(posedge clk) disable iff(!rst_n) do_read);
+c_write: cover property (@(posedge clk) disable iff(!rst_n) do_write);
+
+endmodule

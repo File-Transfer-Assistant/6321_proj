@@ -1,0 +1,43 @@
+bind Addr_Gen
+    v_addr_gen #(.ADDR_WIDTH(ADDR_WIDTH)) i_addr_gen (
+        .clk(clk),
+        .rst_n(rst_n),
+        .start(start),
+        .enable(enable),
+        .length(length),
+        .running(running),
+        .counter(counter),
+        .done(done) 
+    );
+
+bind sram_A_wrapper
+    v_sram_A_wrapper i_sram_A_wrapper (
+        .clk(clk),
+        .rst_n(rst_n),
+        .write_en(write_en),
+        .read_en(read_en),
+        .do_read(do_read),
+        .do_write(do_write),
+        .read_valid(read_valid)
+    );
+
+bind top_sram_A
+    v_top_sram_A i_top_sram_A (
+        .clk(clk),
+        .rst_n(rst_n),
+        .txn_active(txn_active),
+        .layer_sel(layer_sel),
+        .data_sel(data_sel),
+        .pass_id(pass_id),
+        .length(length),
+        .read_mode(read_mode),
+        .write_mode(write_mode),
+        .read_en(read_en),
+        .write_en(write_en),
+        .l2_data_write(l2_data_write),
+        .addr_final(addr_final),
+        .base_addr(base_addr),
+        .txn_done(txn_done),
+        .counter_val(counter_val),
+        .start(start)
+    );
