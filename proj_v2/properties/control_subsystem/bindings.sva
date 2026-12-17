@@ -1,0 +1,10 @@
+bind control_subsystem v_control_subsystem i_control (
+  .clk(clk), .rst_n(rst_n), .predict_valid(predict_valid),
+  .runner_start(runner_start), .runner_busy(runner_busy), .runner_done(runner_done),
+  .runner_layer_sel(runner_layer_sel), .runner_is_fc(runner_is_fc), .runner_pass_id(runner_pass_id),
+  .top_a_start(top_a_start), .top_a_layer(top_a_layer), .top_a_data(top_a_data),
+  .run_a_start(run_a_start), .run_a_layer(run_a_layer), .run_a_data(run_a_data), .run_a_pass(run_a_pass),
+  .sram_a_done(sram_a_done),
+  .issued(u_top_fsm.i_top_fsm.request_pending), .accepted(u_runner.i_runner.pending),
+  .command_ok(u_runner.i_runner.command_ok)
+);

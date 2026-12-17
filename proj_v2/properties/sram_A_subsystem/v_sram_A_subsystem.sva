@@ -1,0 +1,100 @@
+module v_sram_A_subsystem (
+  input wire clk, rst_n, start, busy, done,
+  input wire [2:0] layer_sel,
+  input wire [1:0] data_sel,
+  input wire pass_id, read_mode, write_mode,
+  input wire [9:0] base_addr, length,
+  input wire data_ready, data_valid, data_last, pool_ready, pool_valid,
+  input wire cen_n, wen_n,
+  input wire [9:0] pin_addr, dut_count
+);
+  default clocking cb @(posedge clk); endclocking
+  default disable iff (!rst_n);
+
+  localparam [2:0] L2=2, L3=3, FC=4;
+  localparam [1:0] WT=1, DATA=2;
+  wire [5:0] select_now = {layer_sel, data_sel, pass_id};
+  wire legal_cmd = (layer_sel<=FC && data_sel<=WT) ||
+                   ((layer_sel==L2 || layer_sel==L3) && data_sel==DATA);
+
+  // 输入契约仅约束外部命令。busy 期间的配置保持由 v_top_sram_A 检查环境约束。
+  // 读末拍的返回比地址请求晚一拍。此时 busy 已低，done 仍取决于当前操作模式。
+`ifndef DROP_LEGAL
+  as_legal_start: assume property (start |-> legal_cmd);
+`endif
+`ifndef DROP_SERIAL
+  as_no_restart: assume property (busy |-> !start);
+`endif
+`ifndef DROP_RETURN
+  as_hold_read_return: assume property (data_last |-> $stable(select_now));
+`endif
+
+  // 独立记录请求与有效传输，不使用 DUT counter、txn_done 或 done 驱动计数。
+  // 起始地址、长度和方向由同一轮中绑定的控制器译码断言独立核对。
+  logic active, is_write, read_reply;
+  logic [5:0] saved_sel;
+  logic [9:0] base, count, words;
+  wire read_beat = active && !is_write && data_ready;
+  wire write_beat = active && is_write && pool_valid;
+  wire beat = read_beat || write_beat;
+  wire last = count == words-1'b1;
+  wire l2_out = saved_sel[5:1] == {L2,DATA};
+  wire l3_in = saved_sel[5:1] == {L3,DATA};
+  wire [10:0] offset = l2_out ? {count,saved_sel[0]} : {1'b0,count};
+  wire [10:0] expected_addr = {1'b0,base} + offset;
+  always @(posedge clk or negedge rst_n) begin
+    if (!rst_n) begin
+      active <= 0;
+      read_reply <= 0;
+      is_write <= 0;
+      saved_sel <= 0;
+      base <= 0;
+      count <= 0;
+      words <= 0;
+    end else begin
+      read_reply <= read_beat && last;
+      if (start) begin
+        active <= 1;
+        is_write <= write_mode;
+        saved_sel <= select_now;
+        base <= base_addr;
+        words <= length;
+        count <= 0;
+      end else if (beat) begin
+        if (last)
+          active <= 0;
+        else
+          count <= count + 1'b1;
+      end
+    end
+  end
+
+  // 将 RTL 的地址偏移与独立计数比较，停顿时保持，非末次传输后递增。
+  a_preserve_transaction: assert property (active && !beat |=> busy && dut_count==$past(count));
+  a_step: assert property (beat && !last |=> busy && dut_count==$past(count)+1'b1);
+  a_busy_matches_request: assert property (busy == active);
+  a_fixed_config: assert property (active |-> select_now==saved_sel && base_addr==base && length==words && count<words);
+  a_command_decodes: assert property (start |-> length!=0 && (read_mode ^ write_mode));
+  a_write_ready: assert property (pool_ready == (active && is_write));
+  a_pin_read: assert property ((!cen_n && wen_n) == read_beat);
+  a_pin_write: assert property ((!cen_n && !wen_n) == write_beat);
+  a_word_address: assert property (beat |-> {1'b0,pin_addr}==expected_addr);
+  a_read_valid: assert property (read_beat |=> data_valid);
+  a_no_extra_data: assert property (!read_beat |=> !data_valid);
+  a_read_last: assert property (data_last == read_reply);
+  a_done_exact: assert property (done == (read_reply || (write_beat && last)));
+  a_read_completion: assert property (read_beat && last |=> done && data_valid && data_last);
+  a_write_completion: assert property (write_beat |-> done==last);
+
+  // L2 各 pass 写 196 个字，偏移分别为偶数和奇数。L3 读连续的 392 个字。
+  a_l2_stride: assert property (beat && l2_out |-> write_beat && count<196 && {1'b0,pin_addr}==11'd561+{count,saved_sel[0]});
+  a_l2_final: assert property (write_beat && l2_out && done |-> count==195 && pin_addr==(saved_sel[0] ? 952 : 951));
+  a_l3_contiguous: assert property (beat && l3_in |-> read_beat && count<392 && {1'b0,pin_addr}==11'd561+count);
+
+  c_read_complete: cover property (data_last && done);
+  c_write_complete: cover property (write_beat && done);
+  c_backpressure: cover property ((active && !beat) ##1 beat);
+  c_l2_pass0_end: cover property (l2_out && write_beat && !saved_sel[0] && done);
+  c_l2_pass1_end: cover property (l2_out && write_beat && saved_sel[0] && done);
+  c_l3_end: cover property ((l3_in && read_beat && last) ##1 (data_last && done));
+endmodule

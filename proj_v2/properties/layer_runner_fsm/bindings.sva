@@ -1,0 +1,12 @@
+bind layer_runner_fsm v_layer_runner_fsm i_runner (
+  .clk(clk), .rst_n(rst_n), .state(state),
+  .start(start), .busy(busy), .done(done),
+  .layer_sel(layer_sel), .pass_id(pass_id), .is_fc(is_fc),
+  .sram_a_start(sram_a_start), .sram_a_done(sram_a_done),
+  .sram_a_layer_sel(sram_a_layer_sel), .sram_a_data_sel(sram_a_data_sel),
+  .sram_a_pass_id(sram_a_pass_id),
+  .sram_b_start(sram_b_start), .sram_b_done(sram_b_done),
+  .sram_b_layer_sel(sram_b_layer_sel), .sram_b_data_sel(sram_b_data_sel),
+  .sram_b_pass_id(sram_b_pass_id),
+  .conv_frame_rearm(conv_frame_rearm), .fc_done(fc_done)
+);

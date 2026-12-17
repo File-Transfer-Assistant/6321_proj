@@ -1,0 +1,182 @@
+module v_top_fsm (
+  input wire       clk, 
+  input wire       rst_n, 
+
+  input wire       runner_start,     // Top FSM 发出的单周期脉冲，启动一个层或一个 pass 的任务
+  input wire [1:0] runner_layer_sel, // 卷积层选择，2'b00 表示 L1，2'b01 表示 L2，2'b10 表示 L3
+  input wire       runner_pass_id,   // 当前任务的 pass 编号，L2 和 L3 各执行 pass 0 和 pass 1
+  input wire       runner_is_fc,     // 全连接层标志，层号为 2'b00 时用它区分 FC（1）和 L1（0）
+  input wire       runner_done,      // Runner 返回的单周期脉冲，表示当前任务完成
+
+  input wire [3:0] state,            // Top FSM 的当前状态编码，用于检查状态转移是否合法
+  input wire       model_loaded,     // 配置和权重预加载完成后置 1，复位或开始重载模型时清零
+  input wire       predict_valid,    // 一轮推理完成时拉高一拍，表示可读取新的分类结果
+
+  input wire       sram_a_start,     // Top FSM 发出的单周期脉冲，启动一次 SRAM A 预加载写事务
+  input wire       sram_a_done,      // SRAM A 的事务完成反馈，预加载时用于确认当前段写入完成
+  input wire       preload_active,   // 预加载使能，为 1 时将输入数据转发到 SRAM A 写端口
+  input wire       load_valid,       // 输入数据有效，与 load_ready 同时为 1 时完成本拍传输
+  input wire       load_last,        // 标记当前数据段的最后一个字，预加载时与 load_valid 一起采样
+  input wire [2:0] sram_a_layer_sel, // SRAM A 层选择，预加载时固定为 3'b000
+  input wire [1:0] sram_a_data_sel   // 预加载数据类型，2'b00 表示配置（CFG），2'b01 表示权重（WT）
+);
+
+  localparam [1:0] L1 = 2'b00;
+  localparam [1:0] L2 = 2'b01;
+  localparam [1:0] L3 = 2'b10;
+
+  localparam [3:0] IDLE     = 4'd0,
+                   CFG      = 4'd1,
+                   CFG_WAIT = 4'd2,
+                   WT       = 4'd3,
+                   WT_WAIT  = 4'd4,
+                   READY    = 4'd5,
+                   RUN_L1   = 4'd6,
+                   RUN_L2_0 = 4'd7,
+                   RUN_L2_1 = 4'd8,
+                   RUN_L3_0 = 4'd9,
+                   RUN_L3_1 = 4'd10,
+                   RUN_FC   = 4'd11,
+                   ARGMAX   = 4'd12;
+
+  default clocking cb @(posedge clk); endclocking
+  default disable iff (!rst_n);
+
+  // Runner 请求与完成记录
+  wire executing = state inside {RUN_L1, RUN_L2_0, RUN_L2_1, RUN_L3_0, RUN_L3_1, RUN_FC};
+
+  // Mark the beginning of the new round of reasoning.
+  wire l1_start = runner_start && !runner_is_fc && runner_layer_sel == L1;
+
+  // When it is raised, an assertion is triggered to check that both L2 passes in this round have been completed.
+  wire l3_pass0_start = runner_start && !runner_is_fc && runner_layer_sel == L3 && !runner_pass_id;
+
+  reg request_pending;     // 有没有一笔任务在等完成？ 收到 runner_start 置 1，收到 runner_done 清 0
+  reg pending_l2;          // 这笔任务是不是 L2？ 在启动时根据层号和 runner_is_fc 记下来
+  reg pending_pass_id;     // 保存 runner_pass_id
+  reg l2_pass0_done_seen;  // 本轮 L2 pass 0 有没有完成过？ 收到对应的完成反馈后置 1，到下一轮 L1 启动时清零
+  reg l2_pass1_done_seen;  // 本轮 L2 pass 1 有没有完成过？ 更新规则相同，对应 pass 1
+
+  // Track requests and responses at the interface, independently of the FSM state.
+  always @(posedge clk or negedge rst_n) begin
+    if (!rst_n) begin
+      request_pending    <= 1'b0;
+      pending_l2         <= 1'b0;
+      pending_pass_id    <= 1'b0;
+      l2_pass0_done_seen <= 1'b0;
+      l2_pass1_done_seen <= 1'b0;
+    end else begin
+      if (runner_done)
+        request_pending <= 1'b0;
+
+      if (runner_start) begin
+        request_pending <= 1'b1;
+        pending_l2      <= !runner_is_fc && runner_layer_sel == L2;
+        pending_pass_id <= runner_pass_id;
+      end
+
+      if (l1_start) begin
+        l2_pass0_done_seen <= 1'b0;
+        l2_pass1_done_seen <= 1'b0;
+      end else if (runner_done && request_pending && pending_l2) begin
+        if (pending_pass_id)
+          l2_pass1_done_seen <= 1'b1;
+        else
+          l2_pass0_done_seen <= 1'b1;
+      end
+    end
+  end
+
+  // 任务顺序与完成计数
+  // Index completed requests independently of the RTL state encoding.
+  wire [3:0] command = {runner_is_fc, runner_layer_sel, runner_pass_id};  // 当前top_fsm实际任务（在执行哪一layer的哪一pass）
+  logic [2:0] completed;         // 本轮已经完成的任务数
+  logic [3:0] expected_command;  // 根据已完成任务数量，确定当前启动时应该发出的命令
+
+  // 定义正确的执行顺序
+  always @* begin
+    case (completed)
+      0:       expected_command = {1'b0, L1, 1'b0};
+      1:       expected_command = {1'b0, L2, 1'b0};
+      2:       expected_command = {1'b0, L2, 1'b1};
+      3:       expected_command = {1'b0, L3, 1'b0};
+      4:       expected_command = {1'b0, L3, 1'b1};
+      5:       expected_command = {1'b1, L1, 1'b0};
+      default: expected_command = 4'hf;
+    endcase
+  end
+
+  // 记录本次图像识别已经完成的任务数（l1/l2/l3/fc），每完成一个任务就加 1，完成 6 个任务后等待下一轮 l1_start 信号清零
+  // 当前实现中，predict_valid 清零 completed，l1_start 清零两个 L2 完成标志。
+  always @(posedge clk or negedge rst_n) begin
+    if (!rst_n)
+      completed <= 0;
+    else if (predict_valid)
+      completed <= 0;
+    else if (runner_done)
+      completed <= completed + 1'b1;
+  end
+
+  // SRAM A 预加载记录
+  // Record segment-end indications independently for CFG and WT. This
+  // checks the FSM's input protocol, not acceptance at the SRAM pins.
+  logic segment_last, segment_done;
+
+  always @(posedge clk or negedge rst_n) begin
+    if (!rst_n) begin
+      segment_last <= 0;
+      segment_done <= 0;
+    end else if (preload_active) begin
+      segment_last <= (load_valid && load_last) || (!sram_a_start && segment_last);
+      segment_done <= sram_a_done || (!sram_a_start && segment_done);
+    end else begin
+      segment_last <= 0;
+      segment_done <= 0;
+    end
+  end
+
+  // Runner 接口假设
+`ifdef CHECK_RUNNER_RESPONSE
+  a_done_matches_pending_request: assert property (runner_done |-> request_pending);
+`else
+  asm_done_matches_pending_request: assume property (runner_done |-> request_pending);
+`endif
+
+  // Runner 请求与任务顺序
+  a_no_overlapping_requests: assert property (runner_start |-> !request_pending);
+  a_command_order: assert property (runner_start |-> completed < 6 && command == expected_command);  // 每次启动 Runner 时，实际发出的任务必须与预期任务一致；且已完成任务数小于 6
+  a_command_stable: assert property (request_pending |-> $stable(command));  // 在等待任务完成期间，实际发出的任务不能改变（这是对后续 AGR 实验非常重要的一条 Guarantee）
+  a_start_pulse: assert property (runner_start |=> !runner_start);  // runner_start 信号只能持续一个周期
+  a_loaded_before_run: assert property (runner_start |-> model_loaded && !preload_active);
+  a_l3_starts_after_both_l2_passes: assert property (l3_pass0_start |-> (l2_pass0_done_seen && l2_pass1_done_seen));
+
+  // FC 完成与预测结果
+  a_fc_to_result: assert property (runner_done && runner_is_fc |=> (state == ARGMAX) ##1 predict_valid);
+  a_prediction_order: assert property (predict_valid |-> completed == 6 && !request_pending);
+  a_prediction_pulse: assert property (predict_valid |=> !predict_valid);
+
+  // Check legal transitions, including waiting under arbitrary backpressure.
+  a_state_range: assert property (state <= ARGMAX);
+  a_idle_path: assert property (state == IDLE |=> state inside {IDLE, CFG});
+  a_cfg_path: assert property (state == CFG |=> state == CFG_WAIT && sram_a_start && sram_a_data_sel == 0);
+  a_cfg_wait: assert property (state == CFG_WAIT |=> state inside {CFG_WAIT, WT});
+  a_wt_path: assert property (state == WT |=> state == WT_WAIT && sram_a_start && sram_a_data_sel == 1);
+  a_wt_wait: assert property (state == WT_WAIT |=> state inside {WT_WAIT, READY});
+  a_ready_path: assert property (state == READY |=> state inside {READY, CFG, RUN_L1});
+  a_issue_on_entry: assert property (executing && !request_pending && !runner_start |=> runner_start);
+  a_wait_runner: assert property (executing && !runner_done |=> $stable(state));
+  a_advance_runner: assert property (executing && runner_done |=> state == $past(state) + 1'b1);
+  a_argmax_path: assert property (state == ARGMAX |=> state == READY && predict_valid);
+
+  // SRAM A 预加载
+  a_preload_legal: assert property (sram_a_start |-> preload_active && sram_a_layer_sel == 0 && (state == CFG_WAIT || state == WT_WAIT) && !runner_start && !request_pending);
+  a_preload_pulse: assert property (sram_a_start |=> !sram_a_start);
+  a_preload_finish: assert property ($fell(preload_active) |-> segment_last && segment_done);
+
+  // 覆盖目标
+  c_l3_pass0_start: cover property (l3_pass0_start);
+  c_prediction: cover property (predict_valid);
+  c_repeat: cover property (predict_valid ##[1:6] l1_start);
+  c_reload: cover property (predict_valid ##[1:6] (sram_a_start && sram_a_data_sel == 0));
+
+endmodule

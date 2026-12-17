@@ -1,0 +1,827 @@
+# JasperGold verification results. Session metadata and runtime diagnostics omitted. Original line numbers retained.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+# RTL Lines: 335
+# RTL Instances: 2
+# Embedded Assumptions: 0
+# Embedded Assertions: 28
+# Embedded Covers: 35
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SUMMARY
+
+Properties Considered : 63
+assertions : 28
+- proven : 28 (100%)
+- bounded_proven (user) : 0 (0%)
+- bounded_proven (auto) : 0 (0%)
+- marked_proven : 0 (0%)
+- cex : 0 (0%)
+- ar_cex : 0 (0%)
+- undetermined : 0 (0%)
+- unknown : 0 (0%)
+- error : 0 (0%)
+covers : 35
+- unreachable : 0 (0%)
+
+- covered : 35 (100%)
+- ar_covered : 0 (0%)
+- undetermined : 0 (0%)
+- unknown : 0 (0%)
+- error : 0 (0%)
+
+
+
+
+Jasper Verification Results
+
+2024.06p002 64 bits for Linux64 3.10.0-1160.21.1.el7.x86_64
+
+
+Printed on: Wednesday, Dec16, 2026 05:21:07 PM EST
+
+
+
+
+RESULTS
+
+
+
+Name | Result | Engine | Bound | Time
+
+
+
+[1] layer_runner_fsm.i_runner.a_done_matches_pending_request proven N Infinite 0.001 s
+[2] layer_runner_fsm.i_runner.a_done_matches_pending_request:precondition1 covered N 7 0.004 s
+[3] layer_runner_fsm.i_runner.a_busy_accounting proven N Infinite 0.000 s
+[4] layer_runner_fsm.i_runner.a_done_pulse proven N Infinite 0.001 s
+[5] layer_runner_fsm.i_runner.a_done_pulse:precondition1 covered N 7 0.004 s
+[6] layer_runner_fsm.i_runner.a_b_required proven N Infinite 0.002 s
+[7] layer_runner_fsm.i_runner.a_b_required:precondition1 covered N 7 0.004 s
+[8] layer_runner_fsm.i_runner.a_no_request_without_task proven Hp Infinite 0.036 s
+[9] layer_runner_fsm.i_runner.a_no_request_without_task:precondition1 covered N 2 - 3 0.004 s
+[10] layer_runner_fsm.i_runner.a_a_start_pulse proven N Infinite 0.000 s
+[11] layer_runner_fsm.i_runner.a_a_start_pulse:precondition1 covered N 3 0.004 s
+[12] layer_runner_fsm.i_runner.a_b_start_pulse proven Hp Infinite 0.036 s
+[13] layer_runner_fsm.i_runner.a_b_start_pulse:precondition1 covered N 3 - 5 0.004 s
+[14] layer_runner_fsm.i_runner.a_idle proven Hp Infinite 0.036 s
+[15] layer_runner_fsm.i_runner.a_idle:precondition1 covered PRE 1 0.000 s
+[16] layer_runner_fsm.i_runner.a_accept proven Hp Infinite 0.036 s
+[17] layer_runner_fsm.i_runner.a_accept:precondition1 covered PRE 1 0.000 s
+[18] layer_runner_fsm.i_runner.a_cfg proven Hp Infinite 0.036 s
+[19] layer_runner_fsm.i_runner.a_cfg:precondition1 covered N 2 0.004 s
+[20] layer_runner_fsm.i_runner.a_wait_cfg proven Hp Infinite 0.036 s
+[21] layer_runner_fsm.i_runner.a_wait_cfg:precondition1 covered N 3 0.002 s
+[22] layer_runner_fsm.i_runner.a_after_cfg proven Hp Infinite 0.036 s
+[23] layer_runner_fsm.i_runner.a_after_cfg:precondition1 covered N 2 - 3 0.004 s
+[24] layer_runner_fsm.i_runner.a_wt proven Hp Infinite 0.036 s
+[25] layer_runner_fsm.i_runner.a_wt:precondition1 covered N 4 0.001 s
+[26] layer_runner_fsm.i_runner.a_wait_wt proven Hp Infinite 0.036 s
+[27] layer_runner_fsm.i_runner.a_wait_wt:precondition1 covered N 5 0.001 s
+[28] layer_runner_fsm.i_runner.a_after_wt proven Hp Infinite 0.036 s
+[29] layer_runner_fsm.i_runner.a_after_wt:precondition1 covered N 5 0.001 s
+[30] layer_runner_fsm.i_runner.a_stream proven Hp Infinite 0.036 s
+[31] layer_runner_fsm.i_runner.a_stream:precondition1 covered N 2 - 4 0.004 s
+[32] layer_runner_fsm.i_runner.a_request_origin proven Hp Infinite 0.036 s
+[33] layer_runner_fsm.i_runner.a_request_origin:precondition1 covered N 3 0.004 s
+[34] layer_runner_fsm.i_runner.a_b_origin proven PRE Infinite 0.000 s
+[35] layer_runner_fsm.i_runner.a_b_origin:precondition1 covered N 3 - 5 0.004 s
+[36] layer_runner_fsm.i_runner.a_wait_all proven N Infinite 0.002 s
+[37] layer_runner_fsm.i_runner.a_wait_all:precondition1 covered N 5 0.000 s
+[38] layer_runner_fsm.i_runner.a_finish proven N Infinite 0.002 s
+[39] layer_runner_fsm.i_runner.a_finish:precondition1 covered N 2 - 5 0.004 s
+[40] layer_runner_fsm.i_runner.a_return proven Hp Infinite 0.036 s
+[41] layer_runner_fsm.i_runner.a_return:precondition1 covered N 2 - 6 0.004 s
+[42] layer_runner_fsm.i_runner.a_done_origin proven PRE Infinite 0.000 s
+[43] layer_runner_fsm.i_runner.a_done_origin:precondition1 covered N 7 0.004 s
+[44] layer_runner_fsm.i_runner.a_a_tag proven N Infinite 0.031 s
+[45] layer_runner_fsm.i_runner.a_a_tag:precondition1 covered N 3 0.002 s
+[46] layer_runner_fsm.i_runner.a_b_tag proven Mpcustom4 Infinite 0.250 s
+[47] layer_runner_fsm.i_runner.a_b_tag:precondition1 covered Hp 5 0.215 s
+[48] layer_runner_fsm.i_runner.a_stream_mode proven Mpcustom4 Infinite 0.250 s
+[49] layer_runner_fsm.i_runner.a_stream_mode:precondition1 covered Hp 5 0.215 s
+[50] layer_runner_fsm.i_runner.a_l1_complete proven Hp Infinite 0.213 s
+[51] layer_runner_fsm.i_runner.a_l1_complete:precondition1 covered Bm 9 0.027 s
+[52] layer_runner_fsm.i_runner.a_l2_l3_complete proven Hp Infinite 0.214 s
+[53] layer_runner_fsm.i_runner.a_l2_l3_complete:precondition1 covered Bm 9 0.050 s
+[54] layer_runner_fsm.i_runner.a_fc_complete proven Mpcustom4 Infinite 0.250 s
+[55] layer_runner_fsm.i_runner.a_fc_complete:precondition1 covered Ht 7 0.001 s
+[56] layer_runner_fsm.i_runner.c_l1 covered Bm 9 0.073 s
+[57] layer_runner_fsm.i_runner.c_l2_p0 covered Bm 9 0.094 s
+[58] layer_runner_fsm.i_runner.c_l2_p1 covered Bm 9 0.119 s
+[59] layer_runner_fsm.i_runner.c_l3_p0 covered Bm 9 0.050 s
+[60] layer_runner_fsm.i_runner.c_l3_p1 covered Bm 9 0.140 s
+[61] layer_runner_fsm.i_runner.c_fc covered Ht 7 0.001 s
+[62] layer_runner_fsm.i_runner.c_wait_b covered Bm 10 0.162 s
+[63] layer_runner_fsm.i_runner.c_wait_a covered Bm 10 0.187 s
+
+
+ASSUMPTIONS
+
+
+
+Name | Expression | Location | Status | Dependencies
+
+
+
+
+
+
+
+
+INFO (IPL016): Exiting the analysis session with status 0.

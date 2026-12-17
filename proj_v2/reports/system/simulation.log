@@ -1,0 +1,65 @@
+# VCS simulation result. Build paths and diagnostics omitted. Original line numbers retained.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Compiler version U-2023.03-SP2-1_Full64; Runtime version U-2023.03-SP2-1_Full64;  Dec 16 17:24 2026
+PLAN B PASS: L2 writes=196+196, unique=392, L3 reads=392+392
+
+$finish at simulation time             24025000
+
+Time: 24025000 ps
+CPU Time:      0.280 seconds;       Data structure size:   0.0Mb
+
+

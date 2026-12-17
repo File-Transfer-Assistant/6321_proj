@@ -1,0 +1,729 @@
+# JasperGold verification results. Session metadata and runtime diagnostics omitted. Original line numbers retained.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+# RTL Lines: 239
+# RTL Instances: 3
+# Embedded Assumptions: 0
+# Embedded Assertions: 17
+# Embedded Covers: 81
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SUMMARY
+
+Properties Considered : 98
+assertions : 17
+- proven : 17 (100%)
+- bounded_proven (user) : 0 (0%)
+- bounded_proven (auto) : 0 (0%)
+- marked_proven : 0 (0%)
+- cex : 0 (0%)
+- ar_cex : 0 (0%)
+- undetermined : 0 (0%)
+- unknown : 0 (0%)
+- error : 0 (0%)
+covers : 81
+- unreachable : 0 (0%)
+
+- covered : 81 (100%)
+- ar_covered : 0 (0%)
+- undetermined : 0 (0%)
+- unknown : 0 (0%)
+- error : 0 (0%)
+
+
+
+
+Jasper Verification Results
+
+2024.06p002 64 bits for Linux64 3.10.0-1160.21.1.el7.x86_64
+
+
+Printed on: Wednesday, Dec16, 2026 05:21:19 PM EST
+
+
+
+
+RESULTS
+
+
+
+Name | Result | Engine | Bound | Time
+
+
+
+[1] controller_formal.i_controller.a_pre_cfg proven N Infinite 0.001 s
+[2] controller_formal.i_controller.a_pre_cfg:precondition1 covered N 1 0.000 s
+[3] controller_formal.i_controller.a_pre_wt proven Hp Infinite 0.003 s
+[4] controller_formal.i_controller.a_pre_wt:precondition1 covered Hp 1 0.037 s
+[5] controller_formal.i_controller.a_l1_cfg proven Hp Infinite 0.003 s
+[6] controller_formal.i_controller.a_l1_cfg:precondition1 covered Hp 1 0.067 s
+[7] controller_formal.i_controller.a_l1_wt proven Hp Infinite 0.003 s
+[8] controller_formal.i_controller.a_l1_wt:precondition1 covered Hp 1 0.106 s
+[9] controller_formal.i_controller.a_l2_cfg proven Hp Infinite 0.003 s
+[10] controller_formal.i_controller.a_l2_cfg:precondition1 covered Hp 1 0.128 s
+[11] controller_formal.i_controller.a_l2_wt proven Hp Infinite 0.003 s
+[12] controller_formal.i_controller.a_l2_wt:precondition1 covered Hp 1 0.152 s
+[13] controller_formal.i_controller.a_l2_data proven Hp Infinite 0.003 s
+[14] controller_formal.i_controller.a_l2_data:precondition1 covered Hp 1 0.175 s
+[15] controller_formal.i_controller.a_l3_cfg proven Hp Infinite 0.004 s
+[16] controller_formal.i_controller.a_l3_cfg:precondition1 covered Hp 1 0.197 s
+[17] controller_formal.i_controller.a_l3_wt proven Hp Infinite 0.004 s
+[18] controller_formal.i_controller.a_l3_wt:precondition1 covered Hp 1 0.220 s
+[19] controller_formal.i_controller.a_l3_data proven Hp Infinite 0.004 s
+[20] controller_formal.i_controller.a_l3_data:precondition1 covered Hp 1 0.241 s
+[21] controller_formal.i_controller.a_fc_cfg proven Hp Infinite 0.004 s
+[22] controller_formal.i_controller.a_fc_cfg:precondition1 covered Hp 1 0.263 s
+[23] controller_formal.i_controller.a_fc_wt proven Hp Infinite 0.004 s
+[24] controller_formal.i_controller.a_fc_wt:precondition1 covered Hp 1 0.288 s
+[25] controller_formal.i_controller.a_reject_invalid proven Hp Infinite 0.004 s
+[26] controller_formal.i_controller.a_reject_invalid:precondition1 covered PRE 1 0.000 s
+[27] controller_formal.i_controller.a_legal_mode proven Hp Infinite 0.035 s
+[28] controller_formal.i_controller.a_legal_mode:precondition1 covered N 1 0.000 s
+[29] controller_formal.i_controller.a_cfg_partition proven Hp Infinite 0.036 s
+[30] controller_formal.i_controller.a_cfg_partition:precondition1 covered N 1 0.000 s
+[31] controller_formal.i_controller.a_wt_partition proven Hp Infinite 0.036 s
+[32] controller_formal.i_controller.a_wt_partition:precondition1 covered Hp 1 0.037 s
+[33] controller_formal.i_controller.a_data_partition proven Hp Infinite 0.036 s
+[34] controller_formal.i_controller.a_data_partition:precondition1 covered Hp 1 0.175 s
+[35] controller_formal.i_controller.tuple[0].c_reachable covered N 1 0.000 s
+[36] controller_formal.i_controller.tuple[1].c_reachable covered Hp 1 0.309 s
+[37] controller_formal.i_controller.tuple[2].c_reachable covered Hp 1 0.333 s
+[38] controller_formal.i_controller.tuple[3].c_reachable covered Hp 1 0.037 s
+[39] controller_formal.i_controller.tuple[4].c_reachable covered Hp 1 0.358 s
+[40] controller_formal.i_controller.tuple[5].c_reachable covered Hp 1 0.383 s
+[41] controller_formal.i_controller.tuple[6].c_reachable covered Hp 1 0.408 s
+[42] controller_formal.i_controller.tuple[7].c_reachable covered Hp 1 0.429 s
+[43] controller_formal.i_controller.tuple[8].c_reachable covered Hp 1 0.452 s
+[44] controller_formal.i_controller.tuple[9].c_reachable covered Hp 1 0.067 s
+[45] controller_formal.i_controller.tuple[10].c_reachable covered Hp 1 0.474 s
+[46] controller_formal.i_controller.tuple[11].c_reachable covered Hp 1 0.106 s
+[47] controller_formal.i_controller.tuple[12].c_reachable covered Hp 1 0.496 s
+[48] controller_formal.i_controller.tuple[13].c_reachable covered Hp 1 0.519 s
+[49] controller_formal.i_controller.tuple[14].c_reachable covered Hp 1 0.542 s
+[50] controller_formal.i_controller.tuple[15].c_reachable covered Hp 1 0.564 s
+[51] controller_formal.i_controller.tuple[16].c_reachable covered Hp 1 0.586 s
+[52] controller_formal.i_controller.tuple[17].c_reachable covered Hp 1 0.128 s
+[53] controller_formal.i_controller.tuple[18].c_reachable covered Hp 1 0.609 s
+[54] controller_formal.i_controller.tuple[19].c_reachable covered Hp 1 0.152 s
+[55] controller_formal.i_controller.tuple[20].c_reachable covered Hp 1 0.633 s
+[56] controller_formal.i_controller.tuple[21].c_reachable covered Hp 1 0.175 s
+[57] controller_formal.i_controller.tuple[22].c_reachable covered Hp 1 0.657 s
+[58] controller_formal.i_controller.tuple[23].c_reachable covered Hp 1 0.679 s
+[59] controller_formal.i_controller.tuple[24].c_reachable covered Hp 1 0.197 s
+[60] controller_formal.i_controller.tuple[25].c_reachable covered Hp 1 0.701 s
+[61] controller_formal.i_controller.tuple[26].c_reachable covered Hp 1 0.723 s
+[62] controller_formal.i_controller.tuple[27].c_reachable covered Hp 1 0.220 s
+[63] controller_formal.i_controller.tuple[28].c_reachable covered Hp 1 0.744 s
+[64] controller_formal.i_controller.tuple[29].c_reachable covered Hp 1 0.241 s
+[65] controller_formal.i_controller.tuple[30].c_reachable covered Hp 1 0.766 s
+[66] controller_formal.i_controller.tuple[31].c_reachable covered Hp 1 0.787 s
+[67] controller_formal.i_controller.tuple[32].c_reachable covered Hp 1 0.263 s
+[68] controller_formal.i_controller.tuple[33].c_reachable covered Hp 1 0.808 s
+[69] controller_formal.i_controller.tuple[34].c_reachable covered Hp 1 0.830 s
+[70] controller_formal.i_controller.tuple[35].c_reachable covered Hp 1 0.288 s
+[71] controller_formal.i_controller.tuple[36].c_reachable covered Hp 1 0.851 s
+[72] controller_formal.i_controller.tuple[37].c_reachable covered Hp 1 0.874 s
+[73] controller_formal.i_controller.tuple[38].c_reachable covered Hp 1 0.897 s
+[74] controller_formal.i_controller.tuple[39].c_reachable covered Hp 1 0.917 s
+[75] controller_formal.i_controller.tuple[40].c_reachable covered Hp 1 0.940 s
+[76] controller_formal.i_controller.tuple[41].c_reachable covered Hp 1 0.965 s
+[77] controller_formal.i_controller.tuple[42].c_reachable covered Hp 1 0.987 s
+[78] controller_formal.i_controller.tuple[43].c_reachable covered Hp 1 1.012 s
+[79] controller_formal.i_controller.tuple[44].c_reachable covered Hp 1 1.034 s
+[80] controller_formal.i_controller.tuple[45].c_reachable covered Hp 1 1.057 s
+[81] controller_formal.i_controller.tuple[46].c_reachable covered Hp 1 1.080 s
+[82] controller_formal.i_controller.tuple[47].c_reachable covered Hp 1 1.100 s
+[83] controller_formal.i_controller.tuple[48].c_reachable covered Hp 1 1.123 s
+[84] controller_formal.i_controller.tuple[49].c_reachable covered Hp 1 1.144 s
+[85] controller_formal.i_controller.tuple[50].c_reachable covered Hp 1 1.166 s
+[86] controller_formal.i_controller.tuple[51].c_reachable covered Hp 1 1.187 s
+[87] controller_formal.i_controller.tuple[52].c_reachable covered Hp 1 1.217 s
+[88] controller_formal.i_controller.tuple[53].c_reachable covered Hp 1 1.238 s
+[89] controller_formal.i_controller.tuple[54].c_reachable covered Hp 1 1.259 s
+[90] controller_formal.i_controller.tuple[55].c_reachable covered Hp 1 1.285 s
+[91] controller_formal.i_controller.tuple[56].c_reachable covered Hp 1 1.309 s
+[92] controller_formal.i_controller.tuple[57].c_reachable covered Hp 1 1.332 s
+[93] controller_formal.i_controller.tuple[58].c_reachable covered Hp 1 1.353 s
+[94] controller_formal.i_controller.tuple[59].c_reachable covered Hp 1 1.375 s
+[95] controller_formal.i_controller.tuple[60].c_reachable covered Hp 1 1.398 s
+[96] controller_formal.i_controller.tuple[61].c_reachable covered Hp 1 1.422 s
+[97] controller_formal.i_controller.tuple[62].c_reachable covered Hp 1 1.445 s
+[98] controller_formal.i_controller.tuple[63].c_reachable covered PRE 1 0.000 s
+
+
+ASSUMPTIONS
+
+
+
+Name | Expression | Location | Status | Dependencies
+
+
+
+
+
+
+
+
+INFO (IPL016): Exiting the analysis session with status 0.

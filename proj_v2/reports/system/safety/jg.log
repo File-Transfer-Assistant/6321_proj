@@ -1,0 +1,1829 @@
+# JasperGold verification results. Session metadata and runtime diagnostics omitted. Original line numbers retained.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[WARN (VERI-9033)] rtl/SRAM/sram_behav.v(17): array mem (size 32768) automatically BLACK-BOXED. Use the "elaborate -bbox_a" command to prevent automatic black-boxing.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+# RTL Lines: 1844
+# RTL Instances: 17
+# Embedded Assumptions: 0
+# Embedded Assertions: 143
+# Embedded Covers: 230
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SUMMARY
+
+Properties Considered : 81
+assertions : 81
+- proven : 81
+- bounded_proven (user) : 0
+- bounded_proven (auto) : 0
+- marked_proven : 0
+- cex : 0
+- ar_cex : 0
+- undetermined : 0
+- unknown : 0
+- error : 0
+covers : 0
+- unreachable : 0
+
+- covered : 0
+- ar_covered : 0
+- undetermined : 0
+- unknown : 0
+- error : 0
+
+
+
+
+Jasper Verification Results
+
+2024.06p002 64 bits for Linux64 3.10.0-1160.21.1.el7.x86_64
+
+
+Printed on: Wednesday, Dec16, 2026 05:24:25 PM EST
+
+
+
+
+RESULTS
+
+
+
+Name | Result | Engine | Bound | Time
+
+
+
+[1] system_top.u_top_fsm.i_top_fsm.a_done_matches_pending_request proven Hp Infinite 0.111 s
+[2] system_top.u_top_fsm.i_top_fsm.a_done_matches_pending_request:precondition1 unprocessed ? 1 - 0.000 s
+[3] system_top.u_top_fsm.i_top_fsm.a_no_overlapping_requests proven Mpcustom1 Infinite 0.330 s
+[4] system_top.u_top_fsm.i_top_fsm.a_no_overlapping_requests:precondition1 unprocessed ? 1 - 0.000 s
+[5] system_top.u_top_fsm.i_top_fsm.a_command_order proven Mpcustom1 Infinite 2.904 s
+[6] system_top.u_top_fsm.i_top_fsm.a_command_order:precondition1 unprocessed ? 1 - 0.000 s
+[7] system_top.u_top_fsm.i_top_fsm.a_command_stable proven Mpcustom1 Infinite 0.330 s
+[8] system_top.u_top_fsm.i_top_fsm.a_command_stable:precondition1 unprocessed ? 1 - 0.000 s
+[9] system_top.u_top_fsm.i_top_fsm.a_start_pulse proven Mpcustom1 Infinite 0.331 s
+[10] system_top.u_top_fsm.i_top_fsm.a_start_pulse:precondition1 unprocessed ? 1 - 0.000 s
+[11] system_top.u_top_fsm.i_top_fsm.a_loaded_before_run proven Mpcustom1 Infinite 0.330 s
+[12] system_top.u_top_fsm.i_top_fsm.a_loaded_before_run:precondition1 unprocessed ? 1 - 0.000 s
+[13] system_top.u_top_fsm.i_top_fsm.a_l3_starts_after_both_l2_passes proven Mpcustom1 Infinite 8.792 s
+[14] system_top.u_top_fsm.i_top_fsm.a_l3_starts_after_both_l2_passes:precondition1 unprocessed ? 1 - 0.000 s
+[15] system_top.u_top_fsm.i_top_fsm.a_fc_to_result proven Mpcustom1 Infinite 4.888 s
+[16] system_top.u_top_fsm.i_top_fsm.a_fc_to_result:precondition1 unprocessed ? 1 - 0.000 s
+[17] system_top.u_top_fsm.i_top_fsm.a_prediction_order proven Mpcustom1 Infinite 2.905 s
+[18] system_top.u_top_fsm.i_top_fsm.a_prediction_order:precondition1 unprocessed ? 1 - 0.000 s
+[19] system_top.u_top_fsm.i_top_fsm.a_prediction_pulse proven Hp Infinite 0.111 s
+[20] system_top.u_top_fsm.i_top_fsm.a_prediction_pulse:precondition1 unprocessed ? 1 - 0.000 s
+[21] system_top.u_top_fsm.i_top_fsm.a_state_range proven Hp Infinite 0.111 s
+[22] system_top.u_top_fsm.i_top_fsm.a_idle_path proven Hp Infinite 0.111 s
+[23] system_top.u_top_fsm.i_top_fsm.a_idle_path:precondition1 unprocessed ? 1 - 0.000 s
+[24] system_top.u_top_fsm.i_top_fsm.a_cfg_path proven Hp Infinite 0.111 s
+[25] system_top.u_top_fsm.i_top_fsm.a_cfg_path:precondition1 unprocessed ? 1 - 0.000 s
+[26] system_top.u_top_fsm.i_top_fsm.a_cfg_wait proven Hp Infinite 0.111 s
+[27] system_top.u_top_fsm.i_top_fsm.a_cfg_wait:precondition1 unprocessed ? 1 - 0.000 s
+[28] system_top.u_top_fsm.i_top_fsm.a_wt_path proven Hp Infinite 0.112 s
+[29] system_top.u_top_fsm.i_top_fsm.a_wt_path:precondition1 unprocessed ? 1 - 0.000 s
+[30] system_top.u_top_fsm.i_top_fsm.a_wt_wait proven Hp Infinite 0.112 s
+[31] system_top.u_top_fsm.i_top_fsm.a_wt_wait:precondition1 unprocessed ? 1 - 0.000 s
+[32] system_top.u_top_fsm.i_top_fsm.a_ready_path proven Hp Infinite 0.111 s
+[33] system_top.u_top_fsm.i_top_fsm.a_ready_path:precondition1 unprocessed ? 1 - 0.000 s
+[34] system_top.u_top_fsm.i_top_fsm.a_issue_on_entry proven Mpcustom1 Infinite 2.277 s
+[35] system_top.u_top_fsm.i_top_fsm.a_issue_on_entry:precondition1 unprocessed ? 1 - 0.000 s
+[36] system_top.u_top_fsm.i_top_fsm.a_wait_runner proven Hp Infinite 0.111 s
+[37] system_top.u_top_fsm.i_top_fsm.a_wait_runner:precondition1 unprocessed ? 1 - 0.000 s
+[38] system_top.u_top_fsm.i_top_fsm.a_advance_runner proven Hp Infinite 0.111 s
+[39] system_top.u_top_fsm.i_top_fsm.a_advance_runner:precondition1 unprocessed ? 1 - 0.000 s
+[40] system_top.u_top_fsm.i_top_fsm.a_argmax_path proven Hp Infinite 0.111 s
+[41] system_top.u_top_fsm.i_top_fsm.a_argmax_path:precondition1 unprocessed ? 1 - 0.000 s
+[42] system_top.u_top_fsm.i_top_fsm.a_preload_legal proven Mpcustom1 Infinite 0.330 s
+[43] system_top.u_top_fsm.i_top_fsm.a_preload_legal:precondition1 unprocessed ? 1 - 0.000 s
+[44] system_top.u_top_fsm.i_top_fsm.a_preload_pulse proven Hp Infinite 0.312 s
+[45] system_top.u_top_fsm.i_top_fsm.a_preload_pulse:precondition1 unprocessed ? 1 - 0.000 s
+[46] system_top.u_top_fsm.i_top_fsm.a_preload_finish proven Mpcustom1 Infinite 2.050 s
+[47] system_top.u_top_fsm.i_top_fsm.a_preload_finish:precondition1 unprocessed ? 1 - 0.000 s
+[48] system_top.u_top_fsm.i_top_fsm.c_l3_pass0_start unprocessed ? 1 - 0.000 s
+[49] system_top.u_top_fsm.i_top_fsm.c_prediction unprocessed ? 1 - 0.000 s
+[50] system_top.u_top_fsm.i_top_fsm.c_repeat unprocessed ? 1 - 0.000 s
+[51] system_top.u_top_fsm.i_top_fsm.c_reload unprocessed ? 1 - 0.000 s
+[52] system_top.u_runner.i_runner.a_done_matches_pending_request proven Hp Infinite 0.110 s
+[53] system_top.u_runner.i_runner.a_done_matches_pending_request:precondition1 unprocessed ? 1 - 0.000 s
+[54] system_top.u_runner.i_runner.a_busy_accounting proven Hp Infinite 0.110 s
+[55] system_top.u_runner.i_runner.a_done_pulse proven Hp Infinite 0.110 s
+[56] system_top.u_runner.i_runner.a_done_pulse:precondition1 unprocessed ? 1 - 0.000 s
+[57] system_top.u_runner.i_runner.a_b_required proven Mpcustom1 Infinite 0.328 s
+[58] system_top.u_runner.i_runner.a_b_required:precondition1 unprocessed ? 1 - 0.000 s
+[59] system_top.u_runner.i_runner.a_no_request_without_task proven Hp Infinite 0.110 s
+[60] system_top.u_runner.i_runner.a_no_request_without_task:precondition1 unprocessed ? 1 - 0.000 s
+[61] system_top.u_runner.i_runner.a_a_start_pulse proven Hp Infinite 0.311 s
+[62] system_top.u_runner.i_runner.a_a_start_pulse:precondition1 unprocessed ? 1 - 0.000 s
+[63] system_top.u_runner.i_runner.a_b_start_pulse proven Hp Infinite 0.110 s
+[64] system_top.u_runner.i_runner.a_b_start_pulse:precondition1 unprocessed ? 1 - 0.000 s
+[65] system_top.u_runner.i_runner.a_idle proven Hp Infinite 0.110 s
+[66] system_top.u_runner.i_runner.a_idle:precondition1 unprocessed ? 1 - 0.000 s
+[67] system_top.u_runner.i_runner.a_accept proven Hp Infinite 0.108 s
+[68] system_top.u_runner.i_runner.a_accept:precondition1 unprocessed ? 1 - 0.000 s
+[69] system_top.u_runner.i_runner.a_cfg proven Hp Infinite 0.110 s
+[70] system_top.u_runner.i_runner.a_cfg:precondition1 unprocessed ? 1 - 0.000 s
+[71] system_top.u_runner.i_runner.a_wait_cfg proven Hp Infinite 0.111 s
+[72] system_top.u_runner.i_runner.a_wait_cfg:precondition1 unprocessed ? 1 - 0.000 s
+[73] system_top.u_runner.i_runner.a_after_cfg proven Hp Infinite 0.108 s
+[74] system_top.u_runner.i_runner.a_after_cfg:precondition1 unprocessed ? 1 - 0.000 s
+[75] system_top.u_runner.i_runner.a_wt proven Hp Infinite 0.111 s
+[76] system_top.u_runner.i_runner.a_wt:precondition1 unprocessed ? 1 - 0.000 s
+[77] system_top.u_runner.i_runner.a_wait_wt proven Hp Infinite 0.111 s
+[78] system_top.u_runner.i_runner.a_wait_wt:precondition1 unprocessed ? 1 - 0.000 s
+[79] system_top.u_runner.i_runner.a_after_wt proven Hp Infinite 0.110 s
+[80] system_top.u_runner.i_runner.a_after_wt:precondition1 unprocessed ? 1 - 0.000 s
+[81] system_top.u_runner.i_runner.a_stream proven Hp Infinite 0.110 s
+[82] system_top.u_runner.i_runner.a_stream:precondition1 unprocessed ? 1 - 0.000 s
+[83] system_top.u_runner.i_runner.a_request_origin proven Hp Infinite 0.110 s
+[84] system_top.u_runner.i_runner.a_request_origin:precondition1 unprocessed ? 1 - 0.000 s
+[85] system_top.u_runner.i_runner.a_b_origin proven PRE Infinite 0.000 s
+[86] system_top.u_runner.i_runner.a_b_origin:precondition1 unprocessed ? 1 - 0.000 s
+[87] system_top.u_runner.i_runner.a_wait_all proven Mpcustom1 Infinite 0.329 s
+[88] system_top.u_runner.i_runner.a_wait_all:precondition1 unprocessed ? 1 - 0.000 s
+[89] system_top.u_runner.i_runner.a_finish proven Mpcustom1 Infinite 4.888 s
+[90] system_top.u_runner.i_runner.a_finish:precondition1 unprocessed ? 1 - 0.000 s
+[91] system_top.u_runner.i_runner.a_return proven Hp Infinite 0.110 s
+[92] system_top.u_runner.i_runner.a_return:precondition1 unprocessed ? 1 - 0.000 s
+[93] system_top.u_runner.i_runner.a_done_origin proven PRE Infinite 0.000 s
+[94] system_top.u_runner.i_runner.a_done_origin:precondition1 unprocessed ? 1 - 0.000 s
+[95] system_top.u_runner.i_runner.a_a_tag proven Hp Infinite 1.026 s
+[96] system_top.u_runner.i_runner.a_a_tag:precondition1 unprocessed ? 1 - 0.000 s
+[97] system_top.u_runner.i_runner.a_b_tag proven Mpcustom1 Infinite 0.328 s
+[98] system_top.u_runner.i_runner.a_b_tag:precondition1 unprocessed ? 1 - 0.000 s
+[99] system_top.u_runner.i_runner.a_stream_mode proven Mpcustom1 Infinite 0.329 s
+[100] system_top.u_runner.i_runner.a_stream_mode:precondition1 unprocessed ? 1 - 0.000 s
+[101] system_top.u_runner.i_runner.a_l1_complete proven Hp Infinite 1.026 s
+[102] system_top.u_runner.i_runner.a_l1_complete:precondition1 unprocessed ? 1 - 0.000 s
+[103] system_top.u_runner.i_runner.a_l2_l3_complete proven Hp Infinite 1.026 s
+[104] system_top.u_runner.i_runner.a_l2_l3_complete:precondition1 unprocessed ? 1 - 0.000 s
+[105] system_top.u_runner.i_runner.a_fc_complete proven Hp Infinite 1.026 s
+[106] system_top.u_runner.i_runner.a_fc_complete:precondition1 unprocessed ? 1 - 0.000 s
+[107] system_top.u_runner.i_runner.c_l1 unprocessed ? 1 - 0.000 s
+[108] system_top.u_runner.i_runner.c_l2_p0 unprocessed ? 1 - 0.000 s
+[109] system_top.u_runner.i_runner.c_l2_p1 unprocessed ? 1 - 0.000 s
+[110] system_top.u_runner.i_runner.c_l3_p0 unprocessed ? 1 - 0.000 s
+[111] system_top.u_runner.i_runner.c_l3_p1 unprocessed ? 1 - 0.000 s
+[112] system_top.u_runner.i_runner.c_fc unprocessed ? 1 - 0.000 s
+[113] system_top.u_runner.i_runner.c_wait_b unprocessed ? 1 - 0.000 s
+[114] system_top.u_runner.i_runner.c_wait_a unprocessed ? 1 - 0.000 s
+[115] system_top.u_sram_a.u_addr_gen.i_addr_gen.a_valid_length unprocessed ? 1 - 0.000 s
+[116] system_top.u_sram_a.u_addr_gen.i_addr_gen.a_valid_length:precondition1 unprocessed ? 1 - 0.000 s
+[117] system_top.u_sram_a.u_addr_gen.i_addr_gen.a_start unprocessed ? 1 - 0.000 s
+[118] system_top.u_sram_a.u_addr_gen.i_addr_gen.a_start:precondition1 unprocessed ? 1 - 0.000 s
+[119] system_top.u_sram_a.u_addr_gen.i_addr_gen.a_increment unprocessed ? 1 - 0.000 s
+[120] system_top.u_sram_a.u_addr_gen.i_addr_gen.a_increment:precondition1 unprocessed ? 1 - 0.000 s
+[121] system_top.u_sram_a.u_addr_gen.i_addr_gen.a_stall unprocessed ? 1 - 0.000 s
+[122] system_top.u_sram_a.u_addr_gen.i_addr_gen.a_stall:precondition1 unprocessed ? 1 - 0.000 s
+[123] system_top.u_sram_a.u_addr_gen.i_addr_gen.a_done unprocessed ? 1 - 0.000 s
+[124] system_top.u_sram_a.u_addr_gen.i_addr_gen.a_done:precondition1 unprocessed ? 1 - 0.000 s
+[125] system_top.u_sram_a.u_addr_gen.i_addr_gen.a_idle unprocessed ? 1 - 0.000 s
+[126] system_top.u_sram_a.u_addr_gen.i_addr_gen.a_idle:precondition1 unprocessed ? 1 - 0.000 s
+[127] system_top.u_sram_a.u_addr_gen.i_addr_gen.a_address unprocessed ? 1 - 0.000 s
+[128] system_top.u_sram_a.u_addr_gen.i_addr_gen.a_terminal_beat unprocessed ? 1 - 0.000 s
+[129] system_top.u_sram_a.u_addr_gen.i_addr_gen.a_beat_count unprocessed ? 1 - 0.000 s
+[130] system_top.u_sram_a.u_addr_gen.i_addr_gen.a_beat_count:precondition1 unprocessed ? 1 - 0.000 s
+[131] system_top.u_sram_a.u_addr_gen.i_addr_gen.a_exact_completion unprocessed ? 1 - 0.000 s
+[132] system_top.u_sram_a.u_addr_gen.i_addr_gen.a_exact_completion:precondition1 unprocessed ? 1 - 0.000 s
+[133] system_top.u_sram_a.u_addr_gen.i_addr_gen.a_in_range unprocessed ? 1 - 0.000 s
+[134] system_top.u_sram_a.u_addr_gen.i_addr_gen.a_in_range:precondition1 unprocessed ? 1 - 0.000 s
+[135] system_top.u_sram_a.u_addr_gen.i_addr_gen.c_done unprocessed ? 1 - 0.000 s
+[136] system_top.u_sram_a.u_addr_gen.i_addr_gen.c_one_word unprocessed ? 1 - 0.000 s
+[137] system_top.u_sram_a.u_addr_gen.i_addr_gen.c_stall_resume unprocessed ? 1 - 0.000 s
+[138] system_top.u_sram_a.u_addr_gen.i_addr_gen.c_last_address unprocessed ? 1 - 0.000 s
+[139] system_top.u_sram_a.u_sram_A_wrapper.i_sram_A_wrapper.a_read_decode unprocessed ? 1 - 0.000 s
+[140] system_top.u_sram_a.u_sram_A_wrapper.i_sram_A_wrapper.a_write_decode unprocessed ? 1 - 0.000 s
+[141] system_top.u_sram_a.u_sram_A_wrapper.i_sram_A_wrapper.a_read_pins unprocessed ? 1 - 0.000 s
+[142] system_top.u_sram_a.u_sram_A_wrapper.i_sram_A_wrapper.a_read_pins:precondition1 unprocessed ? 1 - 0.000 s
+[143] system_top.u_sram_a.u_sram_A_wrapper.i_sram_A_wrapper.a_write_pins unprocessed ? 1 - 0.000 s
+[144] system_top.u_sram_a.u_sram_A_wrapper.i_sram_A_wrapper.a_write_pins:precondition1 unprocessed ? 1 - 0.000 s
+[145] system_top.u_sram_a.u_sram_A_wrapper.i_sram_A_wrapper.a_idle unprocessed ? 1 - 0.000 s
+[146] system_top.u_sram_a.u_sram_A_wrapper.i_sram_A_wrapper.a_idle:precondition1 unprocessed ? 1 - 0.000 s
+[147] system_top.u_sram_a.u_sram_A_wrapper.i_sram_A_wrapper.a_conflict unprocessed ? 1 - 0.000 s
+[148] system_top.u_sram_a.u_sram_A_wrapper.i_sram_A_wrapper.a_conflict:precondition1 unprocessed ? 1 - 0.000 s
+[149] system_top.u_sram_a.u_sram_A_wrapper.i_sram_A_wrapper.a_address unprocessed ? 1 - 0.000 s
+[150] system_top.u_sram_a.u_sram_A_wrapper.i_sram_A_wrapper.a_address:precondition1 unprocessed ? 1 - 0.000 s
+[151] system_top.u_sram_a.u_sram_A_wrapper.i_sram_A_wrapper.a_payload unprocessed ? 1 - 0.000 s
+[152] system_top.u_sram_a.u_sram_A_wrapper.i_sram_A_wrapper.a_payload:precondition1 unprocessed ? 1 - 0.000 s
+[153] system_top.u_sram_a.u_sram_A_wrapper.i_sram_A_wrapper.a_read_valid unprocessed ? 1 - 0.000 s
+[154] system_top.u_sram_a.u_sram_A_wrapper.i_sram_A_wrapper.a_read_valid:precondition1 unprocessed ? 1 - 0.000 s
+[155] system_top.u_sram_a.u_sram_A_wrapper.i_sram_A_wrapper.a_write unprocessed ? 1 - 0.000 s
+[156] system_top.u_sram_a.u_sram_A_wrapper.i_sram_A_wrapper.a_write:precondition1 unprocessed ? 1 - 0.000 s
+[157] system_top.u_sram_a.u_sram_A_wrapper.i_sram_A_wrapper.a_no_spurious_valid unprocessed ? 1 - 0.000 s
+[158] system_top.u_sram_a.u_sram_A_wrapper.i_sram_A_wrapper.a_no_spurious_valid:precondition1 unprocessed ? 1 - 0.000 s
+[159] system_top.u_sram_a.u_sram_A_wrapper.i_sram_A_wrapper.c_read unprocessed ? 1 - 0.000 s
+[160] system_top.u_sram_a.u_sram_A_wrapper.i_sram_A_wrapper.c_write unprocessed ? 1 - 0.000 s
+[161] system_top.u_sram_a.u_sram_A_wrapper.i_sram_A_wrapper.c_conflict unprocessed ? 1 - 0.000 s
+[162] system_top.u_sram_a.u_sram_A_wrapper.i_sram_A_wrapper.c_write_then_read unprocessed ? 1 - 0.000 s
+[163] system_top.u_sram_a.i_top_sram_A.a_valid_transaction unprocessed ? 1 - 0.000 s
+[164] system_top.u_sram_a.i_top_sram_A.a_valid_transaction:precondition1 unprocessed ? 1 - 0.000 s
+[165] system_top.u_sram_a.i_top_sram_A.a_addr_boundary unprocessed ? 1 - 0.000 s
+[166] system_top.u_sram_a.i_top_sram_A.a_addr_boundary:precondition1 unprocessed ? 1 - 0.000 s
+[167] system_top.u_sram_a.i_top_sram_A.a_l2_mapping unprocessed ? 1 - 0.000 s
+[168] system_top.u_sram_a.i_top_sram_A.a_l2_mapping:precondition1 unprocessed ? 1 - 0.000 s
+[169] system_top.u_sram_a.i_top_sram_A.a_transaction_complete unprocessed ? 1 - 0.000 s
+[170] system_top.u_sram_a.i_top_sram_A.a_transaction_complete:precondition1 unprocessed ? 1 - 0.000 s
+[171] system_top.u_sram_a.i_top_sram_A.a_no_simultaneous_rw unprocessed ? 1 - 0.000 s
+[172] system_top.u_sram_a.i_top_sram_A.c_l2_write unprocessed ? 1 - 0.000 s
+[173] system_top.u_sram_a.i_controller.a_pre_cfg unprocessed ? 1 - 0.000 s
+[174] system_top.u_sram_a.i_controller.a_pre_cfg:precondition1 unprocessed ? 1 - 0.000 s
+[175] system_top.u_sram_a.i_controller.a_pre_wt unprocessed ? 1 - 0.000 s
+[176] system_top.u_sram_a.i_controller.a_pre_wt:precondition1 unprocessed ? 1 - 0.000 s
+[177] system_top.u_sram_a.i_controller.a_l1_cfg unprocessed ? 1 - 0.000 s
+[178] system_top.u_sram_a.i_controller.a_l1_cfg:precondition1 unprocessed ? 1 - 0.000 s
+[179] system_top.u_sram_a.i_controller.a_l1_wt unprocessed ? 1 - 0.000 s
+[180] system_top.u_sram_a.i_controller.a_l1_wt:precondition1 unprocessed ? 1 - 0.000 s
+[181] system_top.u_sram_a.i_controller.a_l2_cfg unprocessed ? 1 - 0.000 s
+[182] system_top.u_sram_a.i_controller.a_l2_cfg:precondition1 unprocessed ? 1 - 0.000 s
+[183] system_top.u_sram_a.i_controller.a_l2_wt unprocessed ? 1 - 0.000 s
+[184] system_top.u_sram_a.i_controller.a_l2_wt:precondition1 unprocessed ? 1 - 0.000 s
+[185] system_top.u_sram_a.i_controller.a_l2_data unprocessed ? 1 - 0.000 s
+[186] system_top.u_sram_a.i_controller.a_l2_data:precondition1 unprocessed ? 1 - 0.000 s
+[187] system_top.u_sram_a.i_controller.a_l3_cfg unprocessed ? 1 - 0.000 s
+[188] system_top.u_sram_a.i_controller.a_l3_cfg:precondition1 unprocessed ? 1 - 0.000 s
+[189] system_top.u_sram_a.i_controller.a_l3_wt unprocessed ? 1 - 0.000 s
+[190] system_top.u_sram_a.i_controller.a_l3_wt:precondition1 unprocessed ? 1 - 0.000 s
+[191] system_top.u_sram_a.i_controller.a_l3_data unprocessed ? 1 - 0.000 s
+[192] system_top.u_sram_a.i_controller.a_l3_data:precondition1 unprocessed ? 1 - 0.000 s
+[193] system_top.u_sram_a.i_controller.a_fc_cfg unprocessed ? 1 - 0.000 s
+[194] system_top.u_sram_a.i_controller.a_fc_cfg:precondition1 unprocessed ? 1 - 0.000 s
+[195] system_top.u_sram_a.i_controller.a_fc_wt unprocessed ? 1 - 0.000 s
+[196] system_top.u_sram_a.i_controller.a_fc_wt:precondition1 unprocessed ? 1 - 0.000 s
+[197] system_top.u_sram_a.i_controller.a_reject_invalid unprocessed ? 1 - 0.000 s
+[198] system_top.u_sram_a.i_controller.a_reject_invalid:precondition1 unprocessed ? 1 - 0.000 s
+[199] system_top.u_sram_a.i_controller.a_legal_mode unprocessed ? 1 - 0.000 s
+[200] system_top.u_sram_a.i_controller.a_legal_mode:precondition1 unprocessed ? 1 - 0.000 s
+[201] system_top.u_sram_a.i_controller.a_cfg_partition unprocessed ? 1 - 0.000 s
+[202] system_top.u_sram_a.i_controller.a_cfg_partition:precondition1 unprocessed ? 1 - 0.000 s
+[203] system_top.u_sram_a.i_controller.a_wt_partition unprocessed ? 1 - 0.000 s
+[204] system_top.u_sram_a.i_controller.a_wt_partition:precondition1 unprocessed ? 1 - 0.000 s
+[205] system_top.u_sram_a.i_controller.a_data_partition unprocessed ? 1 - 0.000 s
+[206] system_top.u_sram_a.i_controller.a_data_partition:precondition1 unprocessed ? 1 - 0.000 s
+[207] system_top.u_sram_a.i_controller.tuple[0].c_reachable unprocessed ? 1 - 0.000 s
+[208] system_top.u_sram_a.i_controller.tuple[1].c_reachable unprocessed ? 1 - 0.000 s
+[209] system_top.u_sram_a.i_controller.tuple[2].c_reachable unprocessed ? 1 - 0.000 s
+[210] system_top.u_sram_a.i_controller.tuple[3].c_reachable unprocessed ? 1 - 0.000 s
+[211] system_top.u_sram_a.i_controller.tuple[4].c_reachable unprocessed ? 1 - 0.000 s
+[212] system_top.u_sram_a.i_controller.tuple[5].c_reachable unprocessed ? 1 - 0.000 s
+[213] system_top.u_sram_a.i_controller.tuple[6].c_reachable unprocessed ? 1 - 0.000 s
+[214] system_top.u_sram_a.i_controller.tuple[7].c_reachable unprocessed ? 1 - 0.000 s
+[215] system_top.u_sram_a.i_controller.tuple[8].c_reachable unprocessed ? 1 - 0.000 s
+[216] system_top.u_sram_a.i_controller.tuple[9].c_reachable unprocessed ? 1 - 0.000 s
+[217] system_top.u_sram_a.i_controller.tuple[10].c_reachable unprocessed ? 1 - 0.000 s
+[218] system_top.u_sram_a.i_controller.tuple[11].c_reachable unprocessed ? 1 - 0.000 s
+[219] system_top.u_sram_a.i_controller.tuple[12].c_reachable unprocessed ? 1 - 0.000 s
+[220] system_top.u_sram_a.i_controller.tuple[13].c_reachable unprocessed ? 1 - 0.000 s
+[221] system_top.u_sram_a.i_controller.tuple[14].c_reachable unprocessed ? 1 - 0.000 s
+[222] system_top.u_sram_a.i_controller.tuple[15].c_reachable unprocessed ? 1 - 0.000 s
+[223] system_top.u_sram_a.i_controller.tuple[16].c_reachable unprocessed ? 1 - 0.000 s
+[224] system_top.u_sram_a.i_controller.tuple[17].c_reachable unprocessed ? 1 - 0.000 s
+[225] system_top.u_sram_a.i_controller.tuple[18].c_reachable unprocessed ? 1 - 0.000 s
+[226] system_top.u_sram_a.i_controller.tuple[19].c_reachable unprocessed ? 1 - 0.000 s
+[227] system_top.u_sram_a.i_controller.tuple[20].c_reachable unprocessed ? 1 - 0.000 s
+[228] system_top.u_sram_a.i_controller.tuple[21].c_reachable unprocessed ? 1 - 0.000 s
+[229] system_top.u_sram_a.i_controller.tuple[22].c_reachable unprocessed ? 1 - 0.000 s
+[230] system_top.u_sram_a.i_controller.tuple[23].c_reachable unprocessed ? 1 - 0.000 s
+[231] system_top.u_sram_a.i_controller.tuple[24].c_reachable unprocessed ? 1 - 0.000 s
+[232] system_top.u_sram_a.i_controller.tuple[25].c_reachable unprocessed ? 1 - 0.000 s
+[233] system_top.u_sram_a.i_controller.tuple[26].c_reachable unprocessed ? 1 - 0.000 s
+[234] system_top.u_sram_a.i_controller.tuple[27].c_reachable unprocessed ? 1 - 0.000 s
+[235] system_top.u_sram_a.i_controller.tuple[28].c_reachable unprocessed ? 1 - 0.000 s
+[236] system_top.u_sram_a.i_controller.tuple[29].c_reachable unprocessed ? 1 - 0.000 s
+[237] system_top.u_sram_a.i_controller.tuple[30].c_reachable unprocessed ? 1 - 0.000 s
+[238] system_top.u_sram_a.i_controller.tuple[31].c_reachable unprocessed ? 1 - 0.000 s
+[239] system_top.u_sram_a.i_controller.tuple[32].c_reachable unprocessed ? 1 - 0.000 s
+[240] system_top.u_sram_a.i_controller.tuple[33].c_reachable unprocessed ? 1 - 0.000 s
+[241] system_top.u_sram_a.i_controller.tuple[34].c_reachable unprocessed ? 1 - 0.000 s
+[242] system_top.u_sram_a.i_controller.tuple[35].c_reachable unprocessed ? 1 - 0.000 s
+[243] system_top.u_sram_a.i_controller.tuple[36].c_reachable unprocessed ? 1 - 0.000 s
+[244] system_top.u_sram_a.i_controller.tuple[37].c_reachable unprocessed ? 1 - 0.000 s
+[245] system_top.u_sram_a.i_controller.tuple[38].c_reachable unprocessed ? 1 - 0.000 s
+[246] system_top.u_sram_a.i_controller.tuple[39].c_reachable unprocessed ? 1 - 0.000 s
+[247] system_top.u_sram_a.i_controller.tuple[40].c_reachable unprocessed ? 1 - 0.000 s
+[248] system_top.u_sram_a.i_controller.tuple[41].c_reachable unprocessed ? 1 - 0.000 s
+[249] system_top.u_sram_a.i_controller.tuple[42].c_reachable unprocessed ? 1 - 0.000 s
+[250] system_top.u_sram_a.i_controller.tuple[43].c_reachable unprocessed ? 1 - 0.000 s
+[251] system_top.u_sram_a.i_controller.tuple[44].c_reachable unprocessed ? 1 - 0.000 s
+[252] system_top.u_sram_a.i_controller.tuple[45].c_reachable unprocessed ? 1 - 0.000 s
+[253] system_top.u_sram_a.i_controller.tuple[46].c_reachable unprocessed ? 1 - 0.000 s
+[254] system_top.u_sram_a.i_controller.tuple[47].c_reachable unprocessed ? 1 - 0.000 s
+[255] system_top.u_sram_a.i_controller.tuple[48].c_reachable unprocessed ? 1 - 0.000 s
+[256] system_top.u_sram_a.i_controller.tuple[49].c_reachable unprocessed ? 1 - 0.000 s
+[257] system_top.u_sram_a.i_controller.tuple[50].c_reachable unprocessed ? 1 - 0.000 s
+[258] system_top.u_sram_a.i_controller.tuple[51].c_reachable unprocessed ? 1 - 0.000 s
+[259] system_top.u_sram_a.i_controller.tuple[52].c_reachable unprocessed ? 1 - 0.000 s
+[260] system_top.u_sram_a.i_controller.tuple[53].c_reachable unprocessed ? 1 - 0.000 s
+[261] system_top.u_sram_a.i_controller.tuple[54].c_reachable unprocessed ? 1 - 0.000 s
+[262] system_top.u_sram_a.i_controller.tuple[55].c_reachable unprocessed ? 1 - 0.000 s
+[263] system_top.u_sram_a.i_controller.tuple[56].c_reachable unprocessed ? 1 - 0.000 s
+[264] system_top.u_sram_a.i_controller.tuple[57].c_reachable unprocessed ? 1 - 0.000 s
+[265] system_top.u_sram_a.i_controller.tuple[58].c_reachable unprocessed ? 1 - 0.000 s
+[266] system_top.u_sram_a.i_controller.tuple[59].c_reachable unprocessed ? 1 - 0.000 s
+[267] system_top.u_sram_a.i_controller.tuple[60].c_reachable unprocessed ? 1 - 0.000 s
+[268] system_top.u_sram_a.i_controller.tuple[61].c_reachable unprocessed ? 1 - 0.000 s
+[269] system_top.u_sram_a.i_controller.tuple[62].c_reachable unprocessed ? 1 - 0.000 s
+[270] system_top.u_sram_a.i_controller.tuple[63].c_reachable unprocessed ? 1 - 0.000 s
+[271] system_top.u_sram_a.i_memory.a_preserve_transaction unprocessed ? 1 - 0.000 s
+[272] system_top.u_sram_a.i_memory.a_preserve_transaction:precondition1 unprocessed ? 1 - 0.000 s
+[273] system_top.u_sram_a.i_memory.a_step unprocessed ? 1 - 0.000 s
+[274] system_top.u_sram_a.i_memory.a_step:precondition1 unprocessed ? 1 - 0.000 s
+[275] system_top.u_sram_a.i_memory.a_busy_matches_request unprocessed ? 1 - 0.000 s
+[276] system_top.u_sram_a.i_memory.a_fixed_config unprocessed ? 1 - 0.000 s
+[277] system_top.u_sram_a.i_memory.a_fixed_config:precondition1 unprocessed ? 1 - 0.000 s
+[278] system_top.u_sram_a.i_memory.a_command_decodes unprocessed ? 1 - 0.000 s
+[279] system_top.u_sram_a.i_memory.a_command_decodes:precondition1 unprocessed ? 1 - 0.000 s
+[280] system_top.u_sram_a.i_memory.a_write_ready unprocessed ? 1 - 0.000 s
+[281] system_top.u_sram_a.i_memory.a_pin_read unprocessed ? 1 - 0.000 s
+[282] system_top.u_sram_a.i_memory.a_pin_write unprocessed ? 1 - 0.000 s
+[283] system_top.u_sram_a.i_memory.a_word_address unprocessed ? 1 - 0.000 s
+[284] system_top.u_sram_a.i_memory.a_word_address:precondition1 unprocessed ? 1 - 0.000 s
+[285] system_top.u_sram_a.i_memory.a_read_valid unprocessed ? 1 - 0.000 s
+[286] system_top.u_sram_a.i_memory.a_read_valid:precondition1 unprocessed ? 1 - 0.000 s
+[287] system_top.u_sram_a.i_memory.a_no_extra_data unprocessed ? 1 - 0.000 s
+[288] system_top.u_sram_a.i_memory.a_no_extra_data:precondition1 unprocessed ? 1 - 0.000 s
+[289] system_top.u_sram_a.i_memory.a_read_last unprocessed ? 1 - 0.000 s
+[290] system_top.u_sram_a.i_memory.a_done_exact unprocessed ? 1 - 0.000 s
+[291] system_top.u_sram_a.i_memory.a_read_completion unprocessed ? 1 - 0.000 s
+[292] system_top.u_sram_a.i_memory.a_read_completion:precondition1 unprocessed ? 1 - 0.000 s
+[293] system_top.u_sram_a.i_memory.a_write_completion unprocessed ? 1 - 0.000 s
+[294] system_top.u_sram_a.i_memory.a_write_completion:precondition1 unprocessed ? 1 - 0.000 s
+[295] system_top.u_sram_a.i_memory.a_l2_stride unprocessed ? 1 - 0.000 s
+[296] system_top.u_sram_a.i_memory.a_l2_stride:precondition1 unprocessed ? 1 - 0.000 s
+[297] system_top.u_sram_a.i_memory.a_l2_final unprocessed ? 1 - 0.000 s
+[298] system_top.u_sram_a.i_memory.a_l2_final:precondition1 unprocessed ? 1 - 0.000 s
+[299] system_top.u_sram_a.i_memory.a_l3_contiguous unprocessed ? 1 - 0.000 s
+[300] system_top.u_sram_a.i_memory.a_l3_contiguous:precondition1 unprocessed ? 1 - 0.000 s
+[301] system_top.u_sram_a.i_memory.c_read_complete unprocessed ? 1 - 0.000 s
+[302] system_top.u_sram_a.i_memory.c_write_complete unprocessed ? 1 - 0.000 s
+[303] system_top.u_sram_a.i_memory.c_backpressure unprocessed ? 1 - 0.000 s
+[304] system_top.u_sram_a.i_memory.c_l2_pass0_end unprocessed ? 1 - 0.000 s
+[305] system_top.u_sram_a.i_memory.c_l2_pass1_end unprocessed ? 1 - 0.000 s
+[306] system_top.u_sram_a.i_memory.c_l3_end unprocessed ? 1 - 0.000 s
+[307] system_top.i_control.a_every_start_accepted proven N Infinite 0.010 s
+[308] system_top.i_control.a_every_start_accepted:precondition1 unprocessed ? 1 - 0.000 s
+[309] system_top.i_control.a_pending_match proven Hp Infinite 0.108 s
+[310] system_top.i_control.a_command_guard proven N Infinite 0.353 s
+[311] system_top.i_control.a_command_guard:precondition1 unprocessed ? 1 - 0.000 s
+[312] system_top.i_control.a_no_early_prediction proven Mpcustom1 Infinite 0.325 s
+[313] system_top.i_control.a_no_early_prediction:precondition1 unprocessed ? 1 - 0.000 s
+[314] system_top.i_control.a_single_owner proven Mpcustom1 Infinite 0.327 s
+[315] system_top.i_control.a_preload_exclusive proven Mpcustom1 Infinite 0.327 s
+[316] system_top.i_control.a_preload_exclusive:precondition1 unprocessed ? 1 - 0.000 s
+[317] system_top.i_control.a_preload_order proven N Infinite 0.006 s
+[318] system_top.i_control.a_preload_order:precondition1 unprocessed ? 1 - 0.000 s
+[319] system_top.i_control.a_inference_owner proven N Infinite 0.227 s
+[320] system_top.i_control.a_inference_owner:precondition1 unprocessed ? 1 - 0.000 s
+[321] system_top.i_control.a_runner_select proven Mpcustom1 Infinite 0.327 s
+[322] system_top.i_control.a_runner_select:precondition1 unprocessed ? 1 - 0.000 s
+[323] system_top.i_control.a_serial_a_requests proven Mpcustom1 Infinite 2.276 s
+[324] system_top.i_control.a_serial_a_requests:precondition1 unprocessed ? 1 - 0.000 s
+[325] system_top.i_control.a_hold_a_select proven Mpcustom1 Infinite 2.276 s
+[326] system_top.i_control.a_hold_a_select:precondition1 unprocessed ? 1 - 0.000 s
+[327] system_top.i_control.a_model_before_inference proven Mpcustom1 Infinite 2.276 s
+[328] system_top.i_control.a_model_before_inference:precondition1 unprocessed ? 1 - 0.000 s
+[329] system_top.i_control.a_no_open_access_on_done proven Mpcustom1 Infinite 2.276 s
+[330] system_top.i_control.a_no_open_access_on_done:precondition1 unprocessed ? 1 - 0.000 s
+[331] system_top.i_control.a_l2_done_has_response proven Mpcustom1 Infinite 2.276 s
+[332] system_top.i_control.a_l2_done_has_response:precondition1 unprocessed ? 1 - 0.000 s
+[333] system_top.i_control.a_l3_after_l2_responses proven Mpcustom1 Infinite 8.324 s
+[334] system_top.i_control.a_l3_after_l2_responses:precondition1 unprocessed ? 1 - 0.000 s
+[335] system_top.i_control.c_preload_pair unprocessed ? 1 - 0.000 s
+[336] system_top.i_control.c_delayed_l2_response unprocessed ? 1 - 0.000 s
+[337] system_top.i_control.c_l3_after_pair unprocessed ? 1 - 0.000 s
+[338] system_top.i_control.c_new_round unprocessed ? 1 - 0.000 s
+[339] system_top.i_system.a_legal_start proven Mpcustom1 Infinite 0.327 s
+[340] system_top.i_system.a_legal_start:precondition1 unprocessed ? 1 - 0.000 s
+[341] system_top.i_system.a_no_restart proven Mpcustom1 Infinite 2.277 s
+[342] system_top.i_system.a_no_restart:precondition1 unprocessed ? 1 - 0.000 s
+[343] system_top.i_system.a_stable_transaction_select proven Mpcustom1 Infinite 2.277 s
+[344] system_top.i_system.a_stable_transaction_select:precondition1 unprocessed ? 1 - 0.000 s
+[345] system_top.i_system.a_hold_read_return proven Mpcustom1 Infinite 2.276 s
+[346] system_top.i_system.a_hold_read_return:precondition1 unprocessed ? 1 - 0.000 s
+[347] system_top.i_system.a_mux_start proven PRE Infinite 0.000 s
+[348] system_top.i_system.a_mux_start:precondition1 unprocessed ? 1 - 0.000 s
+[349] system_top.i_system.a_mux_preload proven Hp Infinite 0.311 s
+[350] system_top.i_system.a_mux_preload:precondition1 unprocessed ? 1 - 0.000 s
+[351] system_top.i_system.a_mux_runner proven Mpcustom1 Infinite 0.327 s
+[352] system_top.i_system.a_mux_runner:precondition1 unprocessed ? 1 - 0.000 s
+[353] system_top.i_system.a_owner proven Hp Infinite 1.026 s
+[354] system_top.i_system.a_owner:precondition1 unprocessed ? 1 - 0.000 s
+[355] system_top.i_system.a_model_before_use proven Mpcustom1 Infinite 2.276 s
+[356] system_top.i_system.a_model_before_use:precondition1 unprocessed ? 1 - 0.000 s
+[357] system_top.i_system.a_l2_completion proven Mpcustom1 Infinite 2.276 s
+[358] system_top.i_system.a_l2_completion:precondition1 unprocessed ? 1 - 0.000 s
+[359] system_top.i_system.a_l3_start proven Mpcustom1 Infinite 7.935 s
+[360] system_top.i_system.a_l3_start:precondition1 unprocessed ? 1 - 0.000 s
+[361] system_top.i_system.a_l2_before_l3 proven Mpcustom1 Infinite 7.931 s
+[362] system_top.i_system.a_l2_before_l3:precondition1 unprocessed ? 1 - 0.000 s
+[363] system_top.i_system.a_no_pending_access proven Mpcustom1 Infinite 2.277 s
+[364] system_top.i_system.a_no_pending_access:precondition1 unprocessed ? 1 - 0.000 s
+[365] system_top.i_system.a_result_history proven Mpcustom1 Infinite 7.931 s
+[366] system_top.i_system.a_result_history:precondition1 unprocessed ? 1 - 0.000 s
+[367] system_top.i_system.c_preload unprocessed ? 1 - 0.000 s
+[368] system_top.i_system.c_l2_pass0 unprocessed ? 1 - 0.000 s
+[369] system_top.i_system.c_l2_pass1 unprocessed ? 1 - 0.000 s
+[370] system_top.i_system.c_l3_first unprocessed ? 1 - 0.000 s
+[371] system_top.i_system.c_l3_last unprocessed ? 1 - 0.000 s
+[372] system_top.i_system.c_prediction unprocessed ? 1 - 0.000 s
+[373] system_top.i_system.c_new_round unprocessed ? 1 - 0.000 s
+
+
+ASSUMPTIONS
+
+
+
+Name | Expression | Location | Status | Dependencies
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SUMMARY
+
+Properties Considered : 62
+assertions : 62
+- proven : 62
+- bounded_proven (user) : 0
+- bounded_proven (auto) : 0
+- marked_proven : 0
+- cex : 0
+- ar_cex : 0
+- undetermined : 0
+- unknown : 0
+- error : 0
+covers : 0
+- unreachable : 0
+
+- covered : 0
+- ar_covered : 0
+- undetermined : 0
+- unknown : 0
+- error : 0
+
+
+
+
+Jasper Verification Results
+
+2024.06p002 64 bits for Linux64 3.10.0-1160.21.1.el7.x86_64
+
+
+Printed on: Wednesday, Dec16, 2026 05:24:27 PM EST
+
+
+
+
+RESULTS
+
+
+
+Name | Result | Engine | Bound | Time
+
+
+
+[1] system_top.u_top_fsm.i_top_fsm.a_done_matches_pending_request unprocessed ? 1 - 0.000 s
+[2] system_top.u_top_fsm.i_top_fsm.a_done_matches_pending_request:precondition1 unprocessed ? 1 - 0.000 s
+[3] system_top.u_top_fsm.i_top_fsm.a_no_overlapping_requests unprocessed ? 1 - 0.000 s
+[4] system_top.u_top_fsm.i_top_fsm.a_no_overlapping_requests:precondition1 unprocessed ? 1 - 0.000 s
+[5] system_top.u_top_fsm.i_top_fsm.a_command_order unprocessed ? 1 - 0.000 s
+[6] system_top.u_top_fsm.i_top_fsm.a_command_order:precondition1 unprocessed ? 1 - 0.000 s
+[7] system_top.u_top_fsm.i_top_fsm.a_command_stable unprocessed ? 1 - 0.000 s
+[8] system_top.u_top_fsm.i_top_fsm.a_command_stable:precondition1 unprocessed ? 1 - 0.000 s
+[9] system_top.u_top_fsm.i_top_fsm.a_start_pulse unprocessed ? 1 - 0.000 s
+[10] system_top.u_top_fsm.i_top_fsm.a_start_pulse:precondition1 unprocessed ? 1 - 0.000 s
+[11] system_top.u_top_fsm.i_top_fsm.a_loaded_before_run unprocessed ? 1 - 0.000 s
+[12] system_top.u_top_fsm.i_top_fsm.a_loaded_before_run:precondition1 unprocessed ? 1 - 0.000 s
+[13] system_top.u_top_fsm.i_top_fsm.a_l3_starts_after_both_l2_passes unprocessed ? 1 - 0.000 s
+[14] system_top.u_top_fsm.i_top_fsm.a_l3_starts_after_both_l2_passes:precondition1 unprocessed ? 1 - 0.000 s
+[15] system_top.u_top_fsm.i_top_fsm.a_fc_to_result unprocessed ? 1 - 0.000 s
+[16] system_top.u_top_fsm.i_top_fsm.a_fc_to_result:precondition1 unprocessed ? 1 - 0.000 s
+[17] system_top.u_top_fsm.i_top_fsm.a_prediction_order unprocessed ? 1 - 0.000 s
+[18] system_top.u_top_fsm.i_top_fsm.a_prediction_order:precondition1 unprocessed ? 1 - 0.000 s
+[19] system_top.u_top_fsm.i_top_fsm.a_prediction_pulse unprocessed ? 1 - 0.000 s
+[20] system_top.u_top_fsm.i_top_fsm.a_prediction_pulse:precondition1 unprocessed ? 1 - 0.000 s
+[21] system_top.u_top_fsm.i_top_fsm.a_state_range unprocessed ? 1 - 0.000 s
+[22] system_top.u_top_fsm.i_top_fsm.a_idle_path unprocessed ? 1 - 0.000 s
+[23] system_top.u_top_fsm.i_top_fsm.a_idle_path:precondition1 unprocessed ? 1 - 0.000 s
+[24] system_top.u_top_fsm.i_top_fsm.a_cfg_path unprocessed ? 1 - 0.000 s
+[25] system_top.u_top_fsm.i_top_fsm.a_cfg_path:precondition1 unprocessed ? 1 - 0.000 s
+[26] system_top.u_top_fsm.i_top_fsm.a_cfg_wait unprocessed ? 1 - 0.000 s
+[27] system_top.u_top_fsm.i_top_fsm.a_cfg_wait:precondition1 unprocessed ? 1 - 0.000 s
+[28] system_top.u_top_fsm.i_top_fsm.a_wt_path unprocessed ? 1 - 0.000 s
+[29] system_top.u_top_fsm.i_top_fsm.a_wt_path:precondition1 unprocessed ? 1 - 0.000 s
+[30] system_top.u_top_fsm.i_top_fsm.a_wt_wait unprocessed ? 1 - 0.000 s
+[31] system_top.u_top_fsm.i_top_fsm.a_wt_wait:precondition1 unprocessed ? 1 - 0.000 s
+[32] system_top.u_top_fsm.i_top_fsm.a_ready_path unprocessed ? 1 - 0.000 s
+[33] system_top.u_top_fsm.i_top_fsm.a_ready_path:precondition1 unprocessed ? 1 - 0.000 s
+[34] system_top.u_top_fsm.i_top_fsm.a_issue_on_entry unprocessed ? 1 - 0.000 s
+[35] system_top.u_top_fsm.i_top_fsm.a_issue_on_entry:precondition1 unprocessed ? 1 - 0.000 s
+[36] system_top.u_top_fsm.i_top_fsm.a_wait_runner unprocessed ? 1 - 0.000 s
+[37] system_top.u_top_fsm.i_top_fsm.a_wait_runner:precondition1 unprocessed ? 1 - 0.000 s
+[38] system_top.u_top_fsm.i_top_fsm.a_advance_runner unprocessed ? 1 - 0.000 s
+[39] system_top.u_top_fsm.i_top_fsm.a_advance_runner:precondition1 unprocessed ? 1 - 0.000 s
+[40] system_top.u_top_fsm.i_top_fsm.a_argmax_path unprocessed ? 1 - 0.000 s
+[41] system_top.u_top_fsm.i_top_fsm.a_argmax_path:precondition1 unprocessed ? 1 - 0.000 s
+[42] system_top.u_top_fsm.i_top_fsm.a_preload_legal unprocessed ? 1 - 0.000 s
+[43] system_top.u_top_fsm.i_top_fsm.a_preload_legal:precondition1 unprocessed ? 1 - 0.000 s
+[44] system_top.u_top_fsm.i_top_fsm.a_preload_pulse unprocessed ? 1 - 0.000 s
+[45] system_top.u_top_fsm.i_top_fsm.a_preload_pulse:precondition1 unprocessed ? 1 - 0.000 s
+[46] system_top.u_top_fsm.i_top_fsm.a_preload_finish unprocessed ? 1 - 0.000 s
+[47] system_top.u_top_fsm.i_top_fsm.a_preload_finish:precondition1 unprocessed ? 1 - 0.000 s
+[48] system_top.u_top_fsm.i_top_fsm.c_l3_pass0_start unprocessed ? 1 - 0.000 s
+[49] system_top.u_top_fsm.i_top_fsm.c_prediction unprocessed ? 1 - 0.000 s
+[50] system_top.u_top_fsm.i_top_fsm.c_repeat unprocessed ? 1 - 0.000 s
+[51] system_top.u_top_fsm.i_top_fsm.c_reload unprocessed ? 1 - 0.000 s
+[52] system_top.u_runner.i_runner.a_done_matches_pending_request unprocessed ? 1 - 0.000 s
+[53] system_top.u_runner.i_runner.a_done_matches_pending_request:precondition1 unprocessed ? 1 - 0.000 s
+[54] system_top.u_runner.i_runner.a_busy_accounting unprocessed ? 1 - 0.000 s
+[55] system_top.u_runner.i_runner.a_done_pulse unprocessed ? 1 - 0.000 s
+[56] system_top.u_runner.i_runner.a_done_pulse:precondition1 unprocessed ? 1 - 0.000 s
+[57] system_top.u_runner.i_runner.a_b_required unprocessed ? 1 - 0.000 s
+[58] system_top.u_runner.i_runner.a_b_required:precondition1 unprocessed ? 1 - 0.000 s
+[59] system_top.u_runner.i_runner.a_no_request_without_task unprocessed ? 1 - 0.000 s
+[60] system_top.u_runner.i_runner.a_no_request_without_task:precondition1 unprocessed ? 1 - 0.000 s
+[61] system_top.u_runner.i_runner.a_a_start_pulse unprocessed ? 1 - 0.000 s
+[62] system_top.u_runner.i_runner.a_a_start_pulse:precondition1 unprocessed ? 1 - 0.000 s
+[63] system_top.u_runner.i_runner.a_b_start_pulse unprocessed ? 1 - 0.000 s
+[64] system_top.u_runner.i_runner.a_b_start_pulse:precondition1 unprocessed ? 1 - 0.000 s
+[65] system_top.u_runner.i_runner.a_idle unprocessed ? 1 - 0.000 s
+[66] system_top.u_runner.i_runner.a_idle:precondition1 unprocessed ? 1 - 0.000 s
+[67] system_top.u_runner.i_runner.a_accept unprocessed ? 1 - 0.000 s
+[68] system_top.u_runner.i_runner.a_accept:precondition1 unprocessed ? 1 - 0.000 s
+[69] system_top.u_runner.i_runner.a_cfg unprocessed ? 1 - 0.000 s
+[70] system_top.u_runner.i_runner.a_cfg:precondition1 unprocessed ? 1 - 0.000 s
+[71] system_top.u_runner.i_runner.a_wait_cfg unprocessed ? 1 - 0.000 s
+[72] system_top.u_runner.i_runner.a_wait_cfg:precondition1 unprocessed ? 1 - 0.000 s
+[73] system_top.u_runner.i_runner.a_after_cfg unprocessed ? 1 - 0.000 s
+[74] system_top.u_runner.i_runner.a_after_cfg:precondition1 unprocessed ? 1 - 0.000 s
+[75] system_top.u_runner.i_runner.a_wt unprocessed ? 1 - 0.000 s
+[76] system_top.u_runner.i_runner.a_wt:precondition1 unprocessed ? 1 - 0.000 s
+[77] system_top.u_runner.i_runner.a_wait_wt unprocessed ? 1 - 0.000 s
+[78] system_top.u_runner.i_runner.a_wait_wt:precondition1 unprocessed ? 1 - 0.000 s
+[79] system_top.u_runner.i_runner.a_after_wt unprocessed ? 1 - 0.000 s
+[80] system_top.u_runner.i_runner.a_after_wt:precondition1 unprocessed ? 1 - 0.000 s
+[81] system_top.u_runner.i_runner.a_stream unprocessed ? 1 - 0.000 s
+[82] system_top.u_runner.i_runner.a_stream:precondition1 unprocessed ? 1 - 0.000 s
+[83] system_top.u_runner.i_runner.a_request_origin unprocessed ? 1 - 0.000 s
+[84] system_top.u_runner.i_runner.a_request_origin:precondition1 unprocessed ? 1 - 0.000 s
+[85] system_top.u_runner.i_runner.a_b_origin unprocessed ? 1 - 0.000 s
+[86] system_top.u_runner.i_runner.a_b_origin:precondition1 unprocessed ? 1 - 0.000 s
+[87] system_top.u_runner.i_runner.a_wait_all unprocessed ? 1 - 0.000 s
+[88] system_top.u_runner.i_runner.a_wait_all:precondition1 unprocessed ? 1 - 0.000 s
+[89] system_top.u_runner.i_runner.a_finish unprocessed ? 1 - 0.000 s
+[90] system_top.u_runner.i_runner.a_finish:precondition1 unprocessed ? 1 - 0.000 s
+[91] system_top.u_runner.i_runner.a_return unprocessed ? 1 - 0.000 s
+[92] system_top.u_runner.i_runner.a_return:precondition1 unprocessed ? 1 - 0.000 s
+[93] system_top.u_runner.i_runner.a_done_origin unprocessed ? 1 - 0.000 s
+[94] system_top.u_runner.i_runner.a_done_origin:precondition1 unprocessed ? 1 - 0.000 s
+[95] system_top.u_runner.i_runner.a_a_tag unprocessed ? 1 - 0.000 s
+[96] system_top.u_runner.i_runner.a_a_tag:precondition1 unprocessed ? 1 - 0.000 s
+[97] system_top.u_runner.i_runner.a_b_tag unprocessed ? 1 - 0.000 s
+[98] system_top.u_runner.i_runner.a_b_tag:precondition1 unprocessed ? 1 - 0.000 s
+[99] system_top.u_runner.i_runner.a_stream_mode unprocessed ? 1 - 0.000 s
+[100] system_top.u_runner.i_runner.a_stream_mode:precondition1 unprocessed ? 1 - 0.000 s
+[101] system_top.u_runner.i_runner.a_l1_complete unprocessed ? 1 - 0.000 s
+[102] system_top.u_runner.i_runner.a_l1_complete:precondition1 unprocessed ? 1 - 0.000 s
+[103] system_top.u_runner.i_runner.a_l2_l3_complete unprocessed ? 1 - 0.000 s
+[104] system_top.u_runner.i_runner.a_l2_l3_complete:precondition1 unprocessed ? 1 - 0.000 s
+[105] system_top.u_runner.i_runner.a_fc_complete unprocessed ? 1 - 0.000 s
+[106] system_top.u_runner.i_runner.a_fc_complete:precondition1 unprocessed ? 1 - 0.000 s
+[107] system_top.u_runner.i_runner.c_l1 unprocessed ? 1 - 0.000 s
+[108] system_top.u_runner.i_runner.c_l2_p0 unprocessed ? 1 - 0.000 s
+[109] system_top.u_runner.i_runner.c_l2_p1 unprocessed ? 1 - 0.000 s
+[110] system_top.u_runner.i_runner.c_l3_p0 unprocessed ? 1 - 0.000 s
+[111] system_top.u_runner.i_runner.c_l3_p1 unprocessed ? 1 - 0.000 s
+[112] system_top.u_runner.i_runner.c_fc unprocessed ? 1 - 0.000 s
+[113] system_top.u_runner.i_runner.c_wait_b unprocessed ? 1 - 0.000 s
+[114] system_top.u_runner.i_runner.c_wait_a unprocessed ? 1 - 0.000 s
+[115] system_top.u_sram_a.u_addr_gen.i_addr_gen.a_valid_length proven Mpcustom1 Infinite 0.523 s
+[116] system_top.u_sram_a.u_addr_gen.i_addr_gen.a_valid_length:precondition1 unprocessed ? 1 - 0.000 s
+[117] system_top.u_sram_a.u_addr_gen.i_addr_gen.a_start proven Hp Infinite 0.201 s
+[118] system_top.u_sram_a.u_addr_gen.i_addr_gen.a_start:precondition1 unprocessed ? 1 - 0.000 s
+[119] system_top.u_sram_a.u_addr_gen.i_addr_gen.a_increment proven Hp Infinite 0.200 s
+[120] system_top.u_sram_a.u_addr_gen.i_addr_gen.a_increment:precondition1 unprocessed ? 1 - 0.000 s
+[121] system_top.u_sram_a.u_addr_gen.i_addr_gen.a_stall proven Hp Infinite 0.200 s
+[122] system_top.u_sram_a.u_addr_gen.i_addr_gen.a_stall:precondition1 unprocessed ? 1 - 0.000 s
+[123] system_top.u_sram_a.u_addr_gen.i_addr_gen.a_done proven PRE Infinite 0.000 s
+[124] system_top.u_sram_a.u_addr_gen.i_addr_gen.a_done:precondition1 unprocessed ? 1 - 0.000 s
+[125] system_top.u_sram_a.u_addr_gen.i_addr_gen.a_idle proven PRE Infinite 0.000 s
+[126] system_top.u_sram_a.u_addr_gen.i_addr_gen.a_idle:precondition1 unprocessed ? 1 - 0.000 s
+[127] system_top.u_sram_a.u_addr_gen.i_addr_gen.a_address proven PRE Infinite 0.000 s
+[128] system_top.u_sram_a.u_addr_gen.i_addr_gen.a_terminal_beat proven PRE Infinite 0.000 s
+[129] system_top.u_sram_a.u_addr_gen.i_addr_gen.a_beat_count proven Mpcustom1 Infinite 0.100 s
+[130] system_top.u_sram_a.u_addr_gen.i_addr_gen.a_beat_count:precondition1 unprocessed ? 1 - 0.000 s
+[131] system_top.u_sram_a.u_addr_gen.i_addr_gen.a_exact_completion proven Mpcustom1 Infinite 0.101 s
+[132] system_top.u_sram_a.u_addr_gen.i_addr_gen.a_exact_completion:precondition1 unprocessed ? 1 - 0.000 s
+[133] system_top.u_sram_a.u_addr_gen.i_addr_gen.a_in_range proven Hp Infinite 0.200 s
+[134] system_top.u_sram_a.u_addr_gen.i_addr_gen.a_in_range:precondition1 unprocessed ? 1 - 0.000 s
+[135] system_top.u_sram_a.u_addr_gen.i_addr_gen.c_done unprocessed ? 1 - 0.000 s
+[136] system_top.u_sram_a.u_addr_gen.i_addr_gen.c_one_word unprocessed ? 1 - 0.000 s
+[137] system_top.u_sram_a.u_addr_gen.i_addr_gen.c_stall_resume unprocessed ? 1 - 0.000 s
+[138] system_top.u_sram_a.u_addr_gen.i_addr_gen.c_last_address unprocessed ? 1 - 0.000 s
+[139] system_top.u_sram_a.u_sram_A_wrapper.i_sram_A_wrapper.a_read_decode proven PRE Infinite 0.000 s
+[140] system_top.u_sram_a.u_sram_A_wrapper.i_sram_A_wrapper.a_write_decode proven PRE Infinite 0.000 s
+[141] system_top.u_sram_a.u_sram_A_wrapper.i_sram_A_wrapper.a_read_pins proven PRE Infinite 0.000 s
+[142] system_top.u_sram_a.u_sram_A_wrapper.i_sram_A_wrapper.a_read_pins:precondition1 unprocessed ? 1 - 0.000 s
+[143] system_top.u_sram_a.u_sram_A_wrapper.i_sram_A_wrapper.a_write_pins proven PRE Infinite 0.000 s
+[144] system_top.u_sram_a.u_sram_A_wrapper.i_sram_A_wrapper.a_write_pins:precondition1 unprocessed ? 1 - 0.000 s
+[145] system_top.u_sram_a.u_sram_A_wrapper.i_sram_A_wrapper.a_idle proven PRE Infinite 0.000 s
+[146] system_top.u_sram_a.u_sram_A_wrapper.i_sram_A_wrapper.a_idle:precondition1 unprocessed ? 1 - 0.000 s
+[147] system_top.u_sram_a.u_sram_A_wrapper.i_sram_A_wrapper.a_conflict proven PRE Infinite 0.000 s
+[148] system_top.u_sram_a.u_sram_A_wrapper.i_sram_A_wrapper.a_conflict:precondition1 unprocessed ? 1 - 0.000 s
+[149] system_top.u_sram_a.u_sram_A_wrapper.i_sram_A_wrapper.a_address proven PRE Infinite 0.000 s
+[150] system_top.u_sram_a.u_sram_A_wrapper.i_sram_A_wrapper.a_address:precondition1 unprocessed ? 1 - 0.000 s
+[151] system_top.u_sram_a.u_sram_A_wrapper.i_sram_A_wrapper.a_payload proven PRE Infinite 0.000 s
+[152] system_top.u_sram_a.u_sram_A_wrapper.i_sram_A_wrapper.a_payload:precondition1 unprocessed ? 1 - 0.000 s
+[153] system_top.u_sram_a.u_sram_A_wrapper.i_sram_A_wrapper.a_read_valid proven PRE Infinite 0.000 s
+[154] system_top.u_sram_a.u_sram_A_wrapper.i_sram_A_wrapper.a_read_valid:precondition1 unprocessed ? 1 - 0.000 s
+[155] system_top.u_sram_a.u_sram_A_wrapper.i_sram_A_wrapper.a_write proven PRE Infinite 0.000 s
+[156] system_top.u_sram_a.u_sram_A_wrapper.i_sram_A_wrapper.a_write:precondition1 unprocessed ? 1 - 0.000 s
+[157] system_top.u_sram_a.u_sram_A_wrapper.i_sram_A_wrapper.a_no_spurious_valid proven PRE Infinite 0.000 s
+[158] system_top.u_sram_a.u_sram_A_wrapper.i_sram_A_wrapper.a_no_spurious_valid:precondition1 unprocessed ? 1 - 0.000 s
+[159] system_top.u_sram_a.u_sram_A_wrapper.i_sram_A_wrapper.c_read unprocessed ? 1 - 0.000 s
+[160] system_top.u_sram_a.u_sram_A_wrapper.i_sram_A_wrapper.c_write unprocessed ? 1 - 0.000 s
+[161] system_top.u_sram_a.u_sram_A_wrapper.i_sram_A_wrapper.c_conflict unprocessed ? 1 - 0.000 s
+[162] system_top.u_sram_a.u_sram_A_wrapper.i_sram_A_wrapper.c_write_then_read unprocessed ? 1 - 0.000 s
+[163] system_top.u_sram_a.i_top_sram_A.a_valid_transaction proven Mpcustom1 Infinite 0.093 s
+[164] system_top.u_sram_a.i_top_sram_A.a_valid_transaction:precondition1 unprocessed ? 1 - 0.000 s
+[165] system_top.u_sram_a.i_top_sram_A.a_addr_boundary proven Hp Infinite 1.613 s
+[166] system_top.u_sram_a.i_top_sram_A.a_addr_boundary:precondition1 unprocessed ? 1 - 0.000 s
+[167] system_top.u_sram_a.i_top_sram_A.a_l2_mapping proven Hp Infinite 0.009 s
+[168] system_top.u_sram_a.i_top_sram_A.a_l2_mapping:precondition1 unprocessed ? 1 - 0.000 s
+[169] system_top.u_sram_a.i_top_sram_A.a_transaction_complete proven PRE Infinite 0.000 s
+[170] system_top.u_sram_a.i_top_sram_A.a_transaction_complete:precondition1 unprocessed ? 1 - 0.000 s
+[171] system_top.u_sram_a.i_top_sram_A.a_no_simultaneous_rw proven Hp Infinite 0.009 s
+[172] system_top.u_sram_a.i_top_sram_A.c_l2_write unprocessed ? 1 - 0.000 s
+[173] system_top.u_sram_a.i_controller.a_pre_cfg proven Hp Infinite 0.007 s
+[174] system_top.u_sram_a.i_controller.a_pre_cfg:precondition1 unprocessed ? 1 - 0.000 s
+[175] system_top.u_sram_a.i_controller.a_pre_wt proven Hp Infinite 0.007 s
+[176] system_top.u_sram_a.i_controller.a_pre_wt:precondition1 unprocessed ? 1 - 0.000 s
+[177] system_top.u_sram_a.i_controller.a_l1_cfg proven Hp Infinite 0.006 s
+[178] system_top.u_sram_a.i_controller.a_l1_cfg:precondition1 unprocessed ? 1 - 0.000 s
+[179] system_top.u_sram_a.i_controller.a_l1_wt proven Hp Infinite 0.006 s
+[180] system_top.u_sram_a.i_controller.a_l1_wt:precondition1 unprocessed ? 1 - 0.000 s
+[181] system_top.u_sram_a.i_controller.a_l2_cfg proven Hp Infinite 0.006 s
+[182] system_top.u_sram_a.i_controller.a_l2_cfg:precondition1 unprocessed ? 1 - 0.000 s
+[183] system_top.u_sram_a.i_controller.a_l2_wt proven Hp Infinite 0.007 s
+[184] system_top.u_sram_a.i_controller.a_l2_wt:precondition1 unprocessed ? 1 - 0.000 s
+[185] system_top.u_sram_a.i_controller.a_l2_data proven Hp Infinite 0.007 s
+[186] system_top.u_sram_a.i_controller.a_l2_data:precondition1 unprocessed ? 1 - 0.000 s
+[187] system_top.u_sram_a.i_controller.a_l3_cfg proven Hp Infinite 0.007 s
+[188] system_top.u_sram_a.i_controller.a_l3_cfg:precondition1 unprocessed ? 1 - 0.000 s
+[189] system_top.u_sram_a.i_controller.a_l3_wt proven Hp Infinite 0.007 s
+[190] system_top.u_sram_a.i_controller.a_l3_wt:precondition1 unprocessed ? 1 - 0.000 s
+[191] system_top.u_sram_a.i_controller.a_l3_data proven Hp Infinite 0.007 s
+[192] system_top.u_sram_a.i_controller.a_l3_data:precondition1 unprocessed ? 1 - 0.000 s
+[193] system_top.u_sram_a.i_controller.a_fc_cfg proven Hp Infinite 0.006 s
+[194] system_top.u_sram_a.i_controller.a_fc_cfg:precondition1 unprocessed ? 1 - 0.000 s
+[195] system_top.u_sram_a.i_controller.a_fc_wt proven Hp Infinite 0.006 s
+[196] system_top.u_sram_a.i_controller.a_fc_wt:precondition1 unprocessed ? 1 - 0.000 s
+[197] system_top.u_sram_a.i_controller.a_reject_invalid proven Hp Infinite 0.007 s
+[198] system_top.u_sram_a.i_controller.a_reject_invalid:precondition1 unprocessed ? 1 - 0.000 s
+[199] system_top.u_sram_a.i_controller.a_legal_mode proven Hp Infinite 0.007 s
+[200] system_top.u_sram_a.i_controller.a_legal_mode:precondition1 unprocessed ? 1 - 0.000 s
+[201] system_top.u_sram_a.i_controller.a_cfg_partition proven N Infinite 0.000 s
+[202] system_top.u_sram_a.i_controller.a_cfg_partition:precondition1 unprocessed ? 1 - 0.000 s
+[203] system_top.u_sram_a.i_controller.a_wt_partition proven Hp Infinite 0.008 s
+[204] system_top.u_sram_a.i_controller.a_wt_partition:precondition1 unprocessed ? 1 - 0.000 s
+[205] system_top.u_sram_a.i_controller.a_data_partition proven N Infinite 0.002 s
+[206] system_top.u_sram_a.i_controller.a_data_partition:precondition1 unprocessed ? 1 - 0.000 s
+[207] system_top.u_sram_a.i_controller.tuple[0].c_reachable unprocessed ? 1 - 0.000 s
+[208] system_top.u_sram_a.i_controller.tuple[1].c_reachable unprocessed ? 1 - 0.000 s
+[209] system_top.u_sram_a.i_controller.tuple[2].c_reachable unprocessed ? 1 - 0.000 s
+[210] system_top.u_sram_a.i_controller.tuple[3].c_reachable unprocessed ? 1 - 0.000 s
+[211] system_top.u_sram_a.i_controller.tuple[4].c_reachable unprocessed ? 1 - 0.000 s
+[212] system_top.u_sram_a.i_controller.tuple[5].c_reachable unprocessed ? 1 - 0.000 s
+[213] system_top.u_sram_a.i_controller.tuple[6].c_reachable unprocessed ? 1 - 0.000 s
+[214] system_top.u_sram_a.i_controller.tuple[7].c_reachable unprocessed ? 1 - 0.000 s
+[215] system_top.u_sram_a.i_controller.tuple[8].c_reachable unprocessed ? 1 - 0.000 s
+[216] system_top.u_sram_a.i_controller.tuple[9].c_reachable unprocessed ? 1 - 0.000 s
+[217] system_top.u_sram_a.i_controller.tuple[10].c_reachable unprocessed ? 1 - 0.000 s
+[218] system_top.u_sram_a.i_controller.tuple[11].c_reachable unprocessed ? 1 - 0.000 s
+[219] system_top.u_sram_a.i_controller.tuple[12].c_reachable unprocessed ? 1 - 0.000 s
+[220] system_top.u_sram_a.i_controller.tuple[13].c_reachable unprocessed ? 1 - 0.000 s
+[221] system_top.u_sram_a.i_controller.tuple[14].c_reachable unprocessed ? 1 - 0.000 s
+[222] system_top.u_sram_a.i_controller.tuple[15].c_reachable unprocessed ? 1 - 0.000 s
+[223] system_top.u_sram_a.i_controller.tuple[16].c_reachable unprocessed ? 1 - 0.000 s
+[224] system_top.u_sram_a.i_controller.tuple[17].c_reachable unprocessed ? 1 - 0.000 s
+[225] system_top.u_sram_a.i_controller.tuple[18].c_reachable unprocessed ? 1 - 0.000 s
+[226] system_top.u_sram_a.i_controller.tuple[19].c_reachable unprocessed ? 1 - 0.000 s
+[227] system_top.u_sram_a.i_controller.tuple[20].c_reachable unprocessed ? 1 - 0.000 s
+[228] system_top.u_sram_a.i_controller.tuple[21].c_reachable unprocessed ? 1 - 0.000 s
+[229] system_top.u_sram_a.i_controller.tuple[22].c_reachable unprocessed ? 1 - 0.000 s
+[230] system_top.u_sram_a.i_controller.tuple[23].c_reachable unprocessed ? 1 - 0.000 s
+[231] system_top.u_sram_a.i_controller.tuple[24].c_reachable unprocessed ? 1 - 0.000 s
+[232] system_top.u_sram_a.i_controller.tuple[25].c_reachable unprocessed ? 1 - 0.000 s
+[233] system_top.u_sram_a.i_controller.tuple[26].c_reachable unprocessed ? 1 - 0.000 s
+[234] system_top.u_sram_a.i_controller.tuple[27].c_reachable unprocessed ? 1 - 0.000 s
+[235] system_top.u_sram_a.i_controller.tuple[28].c_reachable unprocessed ? 1 - 0.000 s
+[236] system_top.u_sram_a.i_controller.tuple[29].c_reachable unprocessed ? 1 - 0.000 s
+[237] system_top.u_sram_a.i_controller.tuple[30].c_reachable unprocessed ? 1 - 0.000 s
+[238] system_top.u_sram_a.i_controller.tuple[31].c_reachable unprocessed ? 1 - 0.000 s
+[239] system_top.u_sram_a.i_controller.tuple[32].c_reachable unprocessed ? 1 - 0.000 s
+[240] system_top.u_sram_a.i_controller.tuple[33].c_reachable unprocessed ? 1 - 0.000 s
+[241] system_top.u_sram_a.i_controller.tuple[34].c_reachable unprocessed ? 1 - 0.000 s
+[242] system_top.u_sram_a.i_controller.tuple[35].c_reachable unprocessed ? 1 - 0.000 s
+[243] system_top.u_sram_a.i_controller.tuple[36].c_reachable unprocessed ? 1 - 0.000 s
+[244] system_top.u_sram_a.i_controller.tuple[37].c_reachable unprocessed ? 1 - 0.000 s
+[245] system_top.u_sram_a.i_controller.tuple[38].c_reachable unprocessed ? 1 - 0.000 s
+[246] system_top.u_sram_a.i_controller.tuple[39].c_reachable unprocessed ? 1 - 0.000 s
+[247] system_top.u_sram_a.i_controller.tuple[40].c_reachable unprocessed ? 1 - 0.000 s
+[248] system_top.u_sram_a.i_controller.tuple[41].c_reachable unprocessed ? 1 - 0.000 s
+[249] system_top.u_sram_a.i_controller.tuple[42].c_reachable unprocessed ? 1 - 0.000 s
+[250] system_top.u_sram_a.i_controller.tuple[43].c_reachable unprocessed ? 1 - 0.000 s
+[251] system_top.u_sram_a.i_controller.tuple[44].c_reachable unprocessed ? 1 - 0.000 s
+[252] system_top.u_sram_a.i_controller.tuple[45].c_reachable unprocessed ? 1 - 0.000 s
+[253] system_top.u_sram_a.i_controller.tuple[46].c_reachable unprocessed ? 1 - 0.000 s
+[254] system_top.u_sram_a.i_controller.tuple[47].c_reachable unprocessed ? 1 - 0.000 s
+[255] system_top.u_sram_a.i_controller.tuple[48].c_reachable unprocessed ? 1 - 0.000 s
+[256] system_top.u_sram_a.i_controller.tuple[49].c_reachable unprocessed ? 1 - 0.000 s
+[257] system_top.u_sram_a.i_controller.tuple[50].c_reachable unprocessed ? 1 - 0.000 s
+[258] system_top.u_sram_a.i_controller.tuple[51].c_reachable unprocessed ? 1 - 0.000 s
+[259] system_top.u_sram_a.i_controller.tuple[52].c_reachable unprocessed ? 1 - 0.000 s
+[260] system_top.u_sram_a.i_controller.tuple[53].c_reachable unprocessed ? 1 - 0.000 s
+[261] system_top.u_sram_a.i_controller.tuple[54].c_reachable unprocessed ? 1 - 0.000 s
+[262] system_top.u_sram_a.i_controller.tuple[55].c_reachable unprocessed ? 1 - 0.000 s
+[263] system_top.u_sram_a.i_controller.tuple[56].c_reachable unprocessed ? 1 - 0.000 s
+[264] system_top.u_sram_a.i_controller.tuple[57].c_reachable unprocessed ? 1 - 0.000 s
+[265] system_top.u_sram_a.i_controller.tuple[58].c_reachable unprocessed ? 1 - 0.000 s
+[266] system_top.u_sram_a.i_controller.tuple[59].c_reachable unprocessed ? 1 - 0.000 s
+[267] system_top.u_sram_a.i_controller.tuple[60].c_reachable unprocessed ? 1 - 0.000 s
+[268] system_top.u_sram_a.i_controller.tuple[61].c_reachable unprocessed ? 1 - 0.000 s
+[269] system_top.u_sram_a.i_controller.tuple[62].c_reachable unprocessed ? 1 - 0.000 s
+[270] system_top.u_sram_a.i_controller.tuple[63].c_reachable unprocessed ? 1 - 0.000 s
+[271] system_top.u_sram_a.i_memory.a_preserve_transaction proven Hp Infinite 1.612 s
+[272] system_top.u_sram_a.i_memory.a_preserve_transaction:precondition1 unprocessed ? 1 - 0.000 s
+[273] system_top.u_sram_a.i_memory.a_step proven Hp Infinite 1.613 s
+[274] system_top.u_sram_a.i_memory.a_step:precondition1 unprocessed ? 1 - 0.000 s
+[275] system_top.u_sram_a.i_memory.a_busy_matches_request proven Hp Infinite 1.610 s
+[276] system_top.u_sram_a.i_memory.a_fixed_config proven Hp Infinite 1.610 s
+[277] system_top.u_sram_a.i_memory.a_fixed_config:precondition1 unprocessed ? 1 - 0.000 s
+[278] system_top.u_sram_a.i_memory.a_command_decodes proven Hp Infinite 0.009 s
+[279] system_top.u_sram_a.i_memory.a_command_decodes:precondition1 unprocessed ? 1 - 0.000 s
+[280] system_top.u_sram_a.i_memory.a_write_ready proven Hp Infinite 1.613 s
+[281] system_top.u_sram_a.i_memory.a_pin_read proven Hp Infinite 1.612 s
+[282] system_top.u_sram_a.i_memory.a_pin_write proven Hp Infinite 1.612 s
+[283] system_top.u_sram_a.i_memory.a_word_address proven Hp Infinite 1.613 s
+[284] system_top.u_sram_a.i_memory.a_word_address:precondition1 unprocessed ? 1 - 0.000 s
+[285] system_top.u_sram_a.i_memory.a_read_valid proven Hp Infinite 1.613 s
+[286] system_top.u_sram_a.i_memory.a_read_valid:precondition1 unprocessed ? 1 - 0.000 s
+[287] system_top.u_sram_a.i_memory.a_no_extra_data proven Hp Infinite 1.612 s
+[288] system_top.u_sram_a.i_memory.a_no_extra_data:precondition1 unprocessed ? 1 - 0.000 s
+[289] system_top.u_sram_a.i_memory.a_read_last proven Hp Infinite 1.613 s
+[290] system_top.u_sram_a.i_memory.a_done_exact proven Hp Infinite 1.610 s
+[291] system_top.u_sram_a.i_memory.a_read_completion proven Hp Infinite 1.613 s
+[292] system_top.u_sram_a.i_memory.a_read_completion:precondition1 unprocessed ? 1 - 0.000 s
+[293] system_top.u_sram_a.i_memory.a_write_completion proven Hp Infinite 1.613 s
+[294] system_top.u_sram_a.i_memory.a_write_completion:precondition1 unprocessed ? 1 - 0.000 s
+[295] system_top.u_sram_a.i_memory.a_l2_stride proven Hp Infinite 1.611 s
+[296] system_top.u_sram_a.i_memory.a_l2_stride:precondition1 unprocessed ? 1 - 0.000 s
+[297] system_top.u_sram_a.i_memory.a_l2_final proven Hp Infinite 1.610 s
+[298] system_top.u_sram_a.i_memory.a_l2_final:precondition1 unprocessed ? 1 - 0.000 s
+[299] system_top.u_sram_a.i_memory.a_l3_contiguous proven Hp Infinite 1.612 s
+[300] system_top.u_sram_a.i_memory.a_l3_contiguous:precondition1 unprocessed ? 1 - 0.000 s
+[301] system_top.u_sram_a.i_memory.c_read_complete unprocessed ? 1 - 0.000 s
+[302] system_top.u_sram_a.i_memory.c_write_complete unprocessed ? 1 - 0.000 s
+[303] system_top.u_sram_a.i_memory.c_backpressure unprocessed ? 1 - 0.000 s
+[304] system_top.u_sram_a.i_memory.c_l2_pass0_end unprocessed ? 1 - 0.000 s
+[305] system_top.u_sram_a.i_memory.c_l2_pass1_end unprocessed ? 1 - 0.000 s
+[306] system_top.u_sram_a.i_memory.c_l3_end unprocessed ? 1 - 0.000 s
+[307] system_top.i_control.a_every_start_accepted unprocessed ? 1 - 0.000 s
+[308] system_top.i_control.a_every_start_accepted:precondition1 unprocessed ? 1 - 0.000 s
+[309] system_top.i_control.a_pending_match unprocessed ? 1 - 0.000 s
+[310] system_top.i_control.a_command_guard unprocessed ? 1 - 0.000 s
+[311] system_top.i_control.a_command_guard:precondition1 unprocessed ? 1 - 0.000 s
+[312] system_top.i_control.a_no_early_prediction unprocessed ? 1 - 0.000 s
+[313] system_top.i_control.a_no_early_prediction:precondition1 unprocessed ? 1 - 0.000 s
+[314] system_top.i_control.a_single_owner unprocessed ? 1 - 0.000 s
+[315] system_top.i_control.a_preload_exclusive unprocessed ? 1 - 0.000 s
+[316] system_top.i_control.a_preload_exclusive:precondition1 unprocessed ? 1 - 0.000 s
+[317] system_top.i_control.a_preload_order unprocessed ? 1 - 0.000 s
+[318] system_top.i_control.a_preload_order:precondition1 unprocessed ? 1 - 0.000 s
+[319] system_top.i_control.a_inference_owner unprocessed ? 1 - 0.000 s
+[320] system_top.i_control.a_inference_owner:precondition1 unprocessed ? 1 - 0.000 s
+[321] system_top.i_control.a_runner_select unprocessed ? 1 - 0.000 s
+[322] system_top.i_control.a_runner_select:precondition1 unprocessed ? 1 - 0.000 s
+[323] system_top.i_control.a_serial_a_requests unprocessed ? 1 - 0.000 s
+[324] system_top.i_control.a_serial_a_requests:precondition1 unprocessed ? 1 - 0.000 s
+[325] system_top.i_control.a_hold_a_select unprocessed ? 1 - 0.000 s
+[326] system_top.i_control.a_hold_a_select:precondition1 unprocessed ? 1 - 0.000 s
+[327] system_top.i_control.a_model_before_inference unprocessed ? 1 - 0.000 s
+[328] system_top.i_control.a_model_before_inference:precondition1 unprocessed ? 1 - 0.000 s
+[329] system_top.i_control.a_no_open_access_on_done unprocessed ? 1 - 0.000 s
+[330] system_top.i_control.a_no_open_access_on_done:precondition1 unprocessed ? 1 - 0.000 s
+[331] system_top.i_control.a_l2_done_has_response unprocessed ? 1 - 0.000 s
+[332] system_top.i_control.a_l2_done_has_response:precondition1 unprocessed ? 1 - 0.000 s
+[333] system_top.i_control.a_l3_after_l2_responses unprocessed ? 1 - 0.000 s
+[334] system_top.i_control.a_l3_after_l2_responses:precondition1 unprocessed ? 1 - 0.000 s
+[335] system_top.i_control.c_preload_pair unprocessed ? 1 - 0.000 s
+[336] system_top.i_control.c_delayed_l2_response unprocessed ? 1 - 0.000 s
+[337] system_top.i_control.c_l3_after_pair unprocessed ? 1 - 0.000 s
+[338] system_top.i_control.c_new_round unprocessed ? 1 - 0.000 s
+[339] system_top.i_system.a_legal_start unprocessed ? 1 - 0.000 s disabled
+[340] system_top.i_system.a_legal_start:precondition1 unprocessed ? 1 - 0.000 s
+[341] system_top.i_system.a_no_restart unprocessed ? 1 - 0.000 s disabled
+[342] system_top.i_system.a_no_restart:precondition1 unprocessed ? 1 - 0.000 s
+[343] system_top.i_system.a_stable_transaction_select unprocessed ? 1 - 0.000 s disabled
+[344] system_top.i_system.a_stable_transaction_select:precondition1 unprocessed ? 1 - 0.000 s
+[345] system_top.i_system.a_hold_read_return unprocessed ? 1 - 0.000 s disabled
+[346] system_top.i_system.a_hold_read_return:precondition1 unprocessed ? 1 - 0.000 s
+[347] system_top.i_system.a_mux_start unprocessed ? 1 - 0.000 s
+[348] system_top.i_system.a_mux_start:precondition1 unprocessed ? 1 - 0.000 s
+[349] system_top.i_system.a_mux_preload unprocessed ? 1 - 0.000 s
+[350] system_top.i_system.a_mux_preload:precondition1 unprocessed ? 1 - 0.000 s
+[351] system_top.i_system.a_mux_runner unprocessed ? 1 - 0.000 s
+[352] system_top.i_system.a_mux_runner:precondition1 unprocessed ? 1 - 0.000 s
+[353] system_top.i_system.a_owner unprocessed ? 1 - 0.000 s
+[354] system_top.i_system.a_owner:precondition1 unprocessed ? 1 - 0.000 s
+[355] system_top.i_system.a_model_before_use unprocessed ? 1 - 0.000 s
+[356] system_top.i_system.a_model_before_use:precondition1 unprocessed ? 1 - 0.000 s
+[357] system_top.i_system.a_l2_completion unprocessed ? 1 - 0.000 s
+[358] system_top.i_system.a_l2_completion:precondition1 unprocessed ? 1 - 0.000 s
+[359] system_top.i_system.a_l3_start unprocessed ? 1 - 0.000 s
+[360] system_top.i_system.a_l3_start:precondition1 unprocessed ? 1 - 0.000 s
+[361] system_top.i_system.a_l2_before_l3 unprocessed ? 1 - 0.000 s
+[362] system_top.i_system.a_l2_before_l3:precondition1 unprocessed ? 1 - 0.000 s
+[363] system_top.i_system.a_no_pending_access unprocessed ? 1 - 0.000 s
+[364] system_top.i_system.a_no_pending_access:precondition1 unprocessed ? 1 - 0.000 s
+[365] system_top.i_system.a_result_history unprocessed ? 1 - 0.000 s
+[366] system_top.i_system.a_result_history:precondition1 unprocessed ? 1 - 0.000 s
+[367] system_top.i_system.c_preload unprocessed ? 1 - 0.000 s
+[368] system_top.i_system.c_l2_pass0 unprocessed ? 1 - 0.000 s
+[369] system_top.i_system.c_l2_pass1 unprocessed ? 1 - 0.000 s
+[370] system_top.i_system.c_l3_first unprocessed ? 1 - 0.000 s
+[371] system_top.i_system.c_l3_last unprocessed ? 1 - 0.000 s
+[372] system_top.i_system.c_prediction unprocessed ? 1 - 0.000 s
+[373] system_top.i_system.c_new_round unprocessed ? 1 - 0.000 s
+
+
+ASSUMPTIONS
+
+
+
+Name | Expression | Location | Status | Dependencies
+
+[1] <embedded>::system_top.i_system.a_legal_start:assume i_system.a_legal_start N/A temporary
+[2] <embedded>::system_top.i_system.a_no_restart:assume i_system.a_no_restart N/A temporary
+[3] <embedded>::system_top.i_system.a_stable_transaction_select:assume i_system.a_stable_transaction_select N/A temporary
+[4] <embedded>::system_top.i_system.a_hold_read_return:assume i_system.a_hold_read_return N/A temporary
+
+
+SYSTEM PASS: 81 control + 62 SRAM A assertions, 4 discharged assumptions
+
+
+
+
+
+
+
+INFO (IPL016): Exiting the analysis session with status 0.

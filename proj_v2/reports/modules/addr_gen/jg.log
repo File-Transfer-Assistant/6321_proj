@@ -1,0 +1,513 @@
+# JasperGold verification results. Session metadata and runtime diagnostics omitted. Original line numbers retained.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+# RTL Lines: 112
+# RTL Instances: 2
+# Embedded Assumptions: 1
+# Embedded Assertions: 10
+# Embedded Covers: 13
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SUMMARY
+
+Properties Considered : 23
+assertions : 10
+- proven : 10 (100%)
+- bounded_proven (user) : 0 (0%)
+- bounded_proven (auto) : 0 (0%)
+- marked_proven : 0 (0%)
+- cex : 0 (0%)
+- ar_cex : 0 (0%)
+- undetermined : 0 (0%)
+- unknown : 0 (0%)
+- error : 0 (0%)
+covers : 13
+- unreachable : 0 (0%)
+
+- covered : 13 (100%)
+- ar_covered : 0 (0%)
+- undetermined : 0 (0%)
+- unknown : 0 (0%)
+- error : 0 (0%)
+
+
+
+
+
+
+Jasper Verification Results
+
+2024.06p002 64 bits for Linux64 3.10.0-1160.21.1.el7.x86_64
+
+
+Printed on: Wednesday, Dec16, 2026 05:21:13 PM EST
+
+
+
+
+RESULTS
+
+
+
+Name | Result | Engine | Bound | Time
+
+
+
+[1] Addr_Gen.i_addr_gen.as_valid_length:precondition1 covered PRE 1 0.000 s
+[2] Addr_Gen.i_addr_gen.a_start proven N Infinite 0.002 s
+[3] Addr_Gen.i_addr_gen.a_start:precondition1 covered PRE 1 0.000 s
+[4] Addr_Gen.i_addr_gen.a_increment proven N Infinite 0.000 s
+[5] Addr_Gen.i_addr_gen.a_increment:precondition1 covered N 2 0.000 s
+[6] Addr_Gen.i_addr_gen.a_stall proven N Infinite 0.003 s
+[7] Addr_Gen.i_addr_gen.a_stall:precondition1 covered N 2 0.000 s
+[8] Addr_Gen.i_addr_gen.a_done proven PRE Infinite 0.000 s
+[9] Addr_Gen.i_addr_gen.a_done:precondition1 covered N 2 0.000 s
+[10] Addr_Gen.i_addr_gen.a_idle proven PRE Infinite 0.000 s
+[11] Addr_Gen.i_addr_gen.a_idle:precondition1 covered Hp 1 0.005 s
+[12] Addr_Gen.i_addr_gen.a_address proven PRE Infinite 0.000 s
+[13] Addr_Gen.i_addr_gen.a_terminal_beat proven PRE Infinite 0.000 s
+[14] Addr_Gen.i_addr_gen.a_beat_count proven N Infinite 0.000 s
+[15] Addr_Gen.i_addr_gen.a_beat_count:precondition1 covered N 2 0.000 s
+[16] Addr_Gen.i_addr_gen.a_exact_completion proven N Infinite 0.001 s
+[17] Addr_Gen.i_addr_gen.a_exact_completion:precondition1 covered N 2 0.000 s
+[18] Addr_Gen.i_addr_gen.a_in_range proven Hp Infinite 0.180 s
+[19] Addr_Gen.i_addr_gen.a_in_range:precondition1 covered N 2 0.000 s
+[20] Addr_Gen.i_addr_gen.c_done covered N 2 0.000 s
+[21] Addr_Gen.i_addr_gen.c_one_word covered N 2 0.000 s
+[22] Addr_Gen.i_addr_gen.c_stall_resume covered Ht 4 0.023 s
+[23] Addr_Gen.i_addr_gen.c_last_address covered Ht 2 0.001 s
+
+
+ASSUMPTIONS
+
+
+
+Name | Expression | Location | Status | Dependencies
+
+[1] <embedded>::Addr_Gen.i_addr_gen.as_valid_length i_addr_gen.as_valid_length N/A temporary
+
+
+
+
+
+
+
+INFO (IPL016): Exiting the analysis session with status 0.

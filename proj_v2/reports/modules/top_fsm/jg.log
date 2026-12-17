@@ -1,0 +1,644 @@
+# JasperGold verification results. Session metadata and runtime diagnostics omitted. Original line numbers retained.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+# RTL Lines: 478
+# RTL Instances: 2
+# Embedded Assumptions: 1
+# Embedded Assertions: 23
+# Embedded Covers: 27
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SUMMARY
+
+Properties Considered : 50
+assertions : 23
+- proven : 23 (100%)
+- bounded_proven (user) : 0 (0%)
+- bounded_proven (auto) : 0 (0%)
+- marked_proven : 0 (0%)
+- cex : 0 (0%)
+- ar_cex : 0 (0%)
+- undetermined : 0 (0%)
+- unknown : 0 (0%)
+- error : 0 (0%)
+covers : 27
+- unreachable : 0 (0%)
+
+- covered : 27 (100%)
+- ar_covered : 0 (0%)
+- undetermined : 0 (0%)
+- unknown : 0 (0%)
+- error : 0 (0%)
+
+
+
+
+Jasper Verification Results
+
+2024.06p002 64 bits for Linux64 3.10.0-1160.21.1.el7.x86_64
+
+
+Printed on: Wednesday, Dec16, 2026 05:21:02 PM EST
+
+
+
+
+RESULTS
+
+
+
+Name | Result | Engine | Bound | Time
+
+
+
+[1] top_fsm.i_top_fsm.asm_done_matches_pending_request:precondition1 covered N 11 0.279 s
+[2] top_fsm.i_top_fsm.a_no_overlapping_requests proven N Infinite 0.000 s
+[3] top_fsm.i_top_fsm.a_no_overlapping_requests:precondition1 covered N 3 - 10 0.279 s
+[4] top_fsm.i_top_fsm.a_command_order proven AM Infinite 0.077 s
+[5] top_fsm.i_top_fsm.a_command_order:precondition1 covered N 3 - 10 0.279 s
+[6] top_fsm.i_top_fsm.a_command_stable proven Hp Infinite 0.285 s
+[7] top_fsm.i_top_fsm.a_command_stable:precondition1 covered N 3 - 11 0.279 s
+[8] top_fsm.i_top_fsm.a_start_pulse proven Hp Infinite 0.285 s
+[9] top_fsm.i_top_fsm.a_start_pulse:precondition1 covered N 3 - 10 0.279 s
+[10] top_fsm.i_top_fsm.a_loaded_before_run proven Mpcustom4 Infinite 0.157 s
+[11] top_fsm.i_top_fsm.a_loaded_before_run:precondition1 covered N 3 - 10 0.279 s
+[12] top_fsm.i_top_fsm.a_l3_starts_after_both_l2_passes proven Mpcustom4 Infinite 0.158 s
+[13] top_fsm.i_top_fsm.a_l3_starts_after_both_l2_passes:precondition1 covered L 18 - 19 0.002 s
+[14] top_fsm.i_top_fsm.a_fc_to_result proven Mpcustom4 Infinite 0.157 s
+[15] top_fsm.i_top_fsm.a_fc_to_result:precondition1 covered L 20 - 26 0.033 s
+[16] top_fsm.i_top_fsm.a_prediction_order proven Mpcustom4 Infinite 0.158 s
+[17] top_fsm.i_top_fsm.a_prediction_order:precondition1 covered Bm 28 0.081 s
+[18] top_fsm.i_top_fsm.a_prediction_pulse proven Hp Infinite 0.239 s
+[19] top_fsm.i_top_fsm.a_prediction_pulse:precondition1 covered Bm 28 0.081 s
+[20] top_fsm.i_top_fsm.a_state_range proven Hp Infinite 0.239 s
+[21] top_fsm.i_top_fsm.a_idle_path proven Hp Infinite 0.239 s
+[22] top_fsm.i_top_fsm.a_idle_path:precondition1 covered Hp 1 0.218 s
+[23] top_fsm.i_top_fsm.a_cfg_path proven Hp Infinite 0.239 s
+[24] top_fsm.i_top_fsm.a_cfg_path:precondition1 covered Hp 2 0.240 s
+[25] top_fsm.i_top_fsm.a_cfg_wait proven Hp Infinite 0.239 s
+[26] top_fsm.i_top_fsm.a_cfg_wait:precondition1 covered N 3 0.279 s
+[27] top_fsm.i_top_fsm.a_wt_path proven Hp Infinite 0.239 s
+[28] top_fsm.i_top_fsm.a_wt_path:precondition1 covered N 3 - 5 0.279 s
+[29] top_fsm.i_top_fsm.a_wt_wait proven Hp Infinite 0.239 s
+[30] top_fsm.i_top_fsm.a_wt_wait:precondition1 covered N 3 - 6 0.279 s
+[31] top_fsm.i_top_fsm.a_ready_path proven Hp Infinite 0.239 s
+[32] top_fsm.i_top_fsm.a_ready_path:precondition1 covered N 3 - 8 0.279 s
+[33] top_fsm.i_top_fsm.a_issue_on_entry proven Mpcustom4 Infinite 0.158 s
+[34] top_fsm.i_top_fsm.a_issue_on_entry:precondition1 covered N 3 - 9 0.279 s
+[35] top_fsm.i_top_fsm.a_wait_runner proven Hp Infinite 0.239 s
+[36] top_fsm.i_top_fsm.a_wait_runner:precondition1 covered N 3 - 9 0.279 s
+[37] top_fsm.i_top_fsm.a_advance_runner proven Hp Infinite 0.239 s
+[38] top_fsm.i_top_fsm.a_advance_runner:precondition1 covered N 3 - 11 0.279 s
+[39] top_fsm.i_top_fsm.a_argmax_path proven Hp Infinite 0.240 s
+[40] top_fsm.i_top_fsm.a_argmax_path:precondition1 covered L 20 - 27 0.056 s
+[41] top_fsm.i_top_fsm.a_preload_legal proven Mpcustom4 Infinite 0.157 s
+[42] top_fsm.i_top_fsm.a_preload_legal:precondition1 covered N 3 0.279 s
+[43] top_fsm.i_top_fsm.a_preload_pulse proven Hp Infinite 0.285 s
+[44] top_fsm.i_top_fsm.a_preload_pulse:precondition1 covered N 3 0.279 s
+[45] top_fsm.i_top_fsm.a_preload_finish proven Mpcustom4 Infinite 0.157 s
+[46] top_fsm.i_top_fsm.a_preload_finish:precondition1 covered N 3 - 5 0.279 s
+[47] top_fsm.i_top_fsm.c_l3_pass0_start covered L 18 - 19 0.002 s
+[48] top_fsm.i_top_fsm.c_prediction covered Bm 28 0.081 s
+[49] top_fsm.i_top_fsm.c_repeat covered Bm 30 0.103 s
+[50] top_fsm.i_top_fsm.c_reload covered Bm 30 0.136 s
+
+
+ASSUMPTIONS
+
+
+
+Name | Expression | Location | Status | Dependencies
+
+[1] <embedded>::top_fsm.i_top_fsm.asm_done_matches_pending_request i_top_fsm.asm_done_matches_pending_request N/A temporary
+
+
+
+
+
+
+
+INFO (IPL016): Exiting the analysis session with status 0.

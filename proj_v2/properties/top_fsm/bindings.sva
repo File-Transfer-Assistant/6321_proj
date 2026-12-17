@@ -1,0 +1,14 @@
+bind top_fsm
+  v_top_fsm i_top_fsm (
+    .clk(clk),
+    .rst_n(rst_n),
+    .runner_start(runner_start),
+    .runner_layer_sel(runner_layer_sel),
+    .runner_pass_id(runner_pass_id),
+    .runner_is_fc(runner_is_fc),
+    .runner_done(runner_done),
+    .state(state), .model_loaded(model_loaded), .predict_valid(predict_valid),
+    .sram_a_start(sram_a_start), .sram_a_layer_sel(sram_a_layer_sel),
+    .sram_a_data_sel(sram_a_data_sel), .sram_a_done(sram_a_done),
+    .preload_active(preload_active), .load_valid(load_valid), .load_last(load_last)
+  );

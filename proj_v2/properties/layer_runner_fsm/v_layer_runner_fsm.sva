@@ -1,0 +1,123 @@
+module v_layer_runner_fsm (
+  input logic clk, rst_n, start, busy, done, pass_id, is_fc,
+  input logic [2:0] state,
+  input logic [1:0] layer_sel,
+  input logic sram_a_start, sram_a_done, sram_a_pass_id,
+  input logic sram_b_start, sram_b_done, sram_b_pass_id,
+  input logic [2:0] sram_a_layer_sel, sram_b_layer_sel,
+  input logic [1:0] sram_a_data_sel, sram_b_data_sel,
+  input logic conv_frame_rearm, fc_done
+);
+  localparam [2:0] IDLE=0, LOAD_CFG=1, WAIT_CFG=2, LOAD_WT=3, WAIT_WT=4,
+                   STREAM=5, WAIT_DONE=6, FINISH=7;
+  localparam [1:0] CFG=0, WT=1, DATA=2;
+  localparam [2:0] L1=1, L2=2, L3=3, FC=4;
+  default clocking cb @(posedge clk); endclocking
+  default disable iff (!rst_n);
+
+  // No input assumptions. Track only accepted starts. A busy-cycle start
+  // cannot create an extra pending task. A new start may coincide with done.
+  wire accept = start && !busy;
+  wire [3:0] cmd = {is_fc,layer_sel,pass_id};
+  logic pending, command_ok;
+  logic [3:0] saved;
+  wire [2:0] layer = saved[3] ? FC : {1'b0,saved[2:1]} + 3'd1;
+  wire pass = saved[0];
+  wire legal_cmd = is_fc ? (layer_sel==0 && !pass_id) :
+                   (layer_sel==1 || layer_sel==2 || (layer_sel==0 && !pass_id));
+
+  // Track external events, independently of the DUT's *_seen flags.
+  // Start the DATA/FC observation window on the B request, excluding all
+  // earlier CFG/WT responses. These are observations of pins, not proof
+  // that the respective memories have completed their physical accesses.
+  logic in_stream, got_a, got_b, got_frame, fc_complete;
+  wire watching = in_stream || sram_b_start;
+  wire have_a = got_a || sram_a_done;
+  wire have_b = got_b || sram_b_done;
+  wire have_frame = got_frame || conv_frame_rearm;
+  wire ready_now = have_b && (is_fc ? (have_a && fc_done) :
+                             (have_frame && (layer_sel==0 || have_a)));
+  always @(posedge clk or negedge rst_n) begin
+    if (!rst_n) begin
+      pending <= 0;
+      command_ok <= 0;
+      saved <= 0;
+      in_stream <= 0;
+      got_a <= 0;
+      got_b <= 0;
+      got_frame <= 0;
+      fc_complete <= 0;
+    end else if (accept) begin
+      pending <= 1;
+      command_ok <= legal_cmd;
+      saved <= cmd;
+      in_stream <= 0;
+      got_a <= 0;
+      got_b <= 0;
+      got_frame <= 0;
+      fc_complete <= 0;
+    end else begin
+      if (done) pending <= 0;
+      if (busy && cmd!=saved) command_ok <= 0;
+      if (sram_b_start) in_stream <= 1;
+      if (watching && state==WAIT_DONE) begin
+        got_a <= have_a;
+        got_b <= have_b;
+        got_frame <= have_frame;
+        if (have_a && have_b && fc_done) fc_complete <= 1;
+      end
+    end
+  end
+
+  // Unconditional request/response guarantees, including arbitrary feedback.
+  a_done_matches_pending_request: assert property (done |-> pending && !busy);
+  a_busy_accounting: assert property (pending == (busy || done));
+  a_done_pulse: assert property (done |=> !done);
+  a_b_required: assert property (done |-> in_stream && got_b);
+  a_no_request_without_task: assert property ((sram_a_start || sram_b_start) |-> pending && busy);
+  a_a_start_pulse: assert property (sram_a_start |=> !sram_a_start);
+  a_b_start_pulse: assert property (sram_b_start |=> !sram_b_start);
+  a_idle: assert property (state==IDLE && !start |=> state==IDLE);
+  a_accept: assert property (accept |=> state==LOAD_CFG);
+  a_cfg: assert property (state==LOAD_CFG |=> state==WAIT_CFG && sram_a_start &&
+                          sram_a_data_sel==CFG && !sram_b_start);
+  a_wait_cfg: assert property (state==WAIT_CFG && !sram_a_done |=> state==WAIT_CFG);
+  a_after_cfg: assert property (state==WAIT_CFG && sram_a_done |=>
+                                state==($past(is_fc) ? STREAM : LOAD_WT));
+  a_wt: assert property (state==LOAD_WT |=> state==WAIT_WT && sram_a_start &&
+                         sram_a_data_sel==WT && !sram_b_start);
+  a_wait_wt: assert property (state==WAIT_WT && !sram_a_done |=> state==WAIT_WT);
+  a_after_wt: assert property (state==WAIT_WT && sram_a_done |=> state==STREAM);
+  a_stream: assert property (state==STREAM |=> state==WAIT_DONE && sram_b_start &&
+                             sram_b_data_sel==DATA && sram_a_start==$past(is_fc || layer_sel!=0));
+  a_request_origin: assert property (sram_a_start |-> $past(state) inside {LOAD_CFG,LOAD_WT,STREAM});
+  a_b_origin: assert property (sram_b_start |-> $past(state)==STREAM);
+  a_wait_all: assert property (state==WAIT_DONE && !ready_now |=> state==WAIT_DONE);
+  a_finish: assert property (state==WAIT_DONE && ready_now |=> state==FINISH);
+  a_return: assert property (state==FINISH |=> done && state==IDLE);
+  a_done_origin: assert property (done |-> $past(state)==FINISH);
+
+  // Conditional guarantees for a legal command held stable by top_fsm.
+  // The guard records earlier samples. It never constrains an input.
+  a_a_tag: assert property (command_ok && sram_a_start |->
+                            sram_a_layer_sel==layer && sram_a_pass_id==pass);
+  a_b_tag: assert property (command_ok && sram_b_start |->
+                            sram_b_layer_sel==layer && sram_b_pass_id==pass);
+  a_stream_mode: assert property (command_ok && sram_b_start |->
+                   (layer==L1 ? !sram_a_start :
+                    sram_a_start && sram_a_data_sel==(layer==FC ? WT : DATA)));
+  a_l1_complete: assert property (done && command_ok && layer==L1 |-> got_frame);
+  a_l2_l3_complete: assert property (done && command_ok && (layer==L2 || layer==L3)
+                                     |-> got_a && got_frame);
+  a_fc_complete: assert property (done && command_ok && layer==FC |-> fc_complete);
+  c_l1: cover property (done && command_ok && layer==L1 && !got_a);
+  c_l2_p0: cover property (done && command_ok && layer==L2 && !pass);
+  c_l2_p1: cover property (done && command_ok && layer==L2 && pass);
+  c_l3_p0: cover property (done && command_ok && layer==L3 && !pass);
+  c_l3_p1: cover property (done && command_ok && layer==L3 && pass);
+  c_fc: cover property (done && command_ok && layer==FC);
+  c_wait_b: cover property ((state==WAIT_DONE && command_ok && layer==L2 &&
+                             have_a && have_frame && !have_b) ##1 sram_b_done ##2 done);
+  c_wait_a: cover property ((state==WAIT_DONE && command_ok && layer==L2 &&
+                             have_b && have_frame && !have_a) ##1 sram_a_done ##2 done);
+endmodule

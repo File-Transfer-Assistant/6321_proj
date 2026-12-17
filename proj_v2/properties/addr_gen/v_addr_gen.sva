@@ -1,0 +1,58 @@
+module v_addr_gen #(parameter ADDR_WIDTH = 11) (
+  input logic clk, rst_n, start, enable, running, done,
+  input logic [ADDR_WIDTH-1:0] length, base_addr, addr, counter
+);
+  default clocking cb @(posedge clk); endclocking
+  default disable iff (!rst_n);
+
+`ifdef CHECK_ADDR_LENGTH
+  a_valid_length: assert property ((start || running) |-> length > 0);
+`else
+  as_valid_length: assume property ((start || running) |-> length > 0);
+`endif
+  a_start: assert property (start |=> running && counter=='0);
+  a_increment: assert property (running && enable && !done && !start |=>
+                                running && counter==$past(counter)+1'b1);
+  a_stall: assert property (running && !enable && !start |=> running && $stable(counter));
+  a_done: assert property (done && !start |=> !running);
+  a_idle: assert property (!running && !start |=> !running);
+  a_address: assert property (addr == base_addr + counter);
+  a_terminal_beat: assert property (done == (running && enable && counter==length-1'b1));
+
+  // Track an uninterrupted command from the interface only. A new start
+  // replaces the old command. Changing the live configuration ends the
+  // fixed-command check without restricting the shared subsystem harness.
+  logic tracking;
+  logic [ADDR_WIDTH-1:0] saved_base, saved_len, beats;
+  wire same_cmd = tracking && base_addr==saved_base && length==saved_len;
+  wire last_beat = beats == saved_len-1'b1;
+  always @(posedge clk or negedge rst_n) begin
+    if (!rst_n) begin
+      tracking <= 0;
+      beats <= 0;
+      saved_len <= 0;
+      saved_base <= 0;
+    end else if (start) begin
+      tracking <= 1;
+      saved_base <= base_addr;
+      saved_len <= length;
+      beats <= 0;
+    end else if (!same_cmd || (enable && last_beat))
+      tracking <= 0;
+    else if (enable)
+      beats <= beats + 1'b1;
+  end
+
+  a_beat_count: assert property (same_cmd |-> running && counter==beats && beats<saved_len);
+  a_exact_completion: assert property (same_cmd |-> done == (enable && last_beat));
+  // Use an extra bit so a wrapped address cannot satisfy the comparison.
+  localparam logic [ADDR_WIDTH:0] DEPTH = {1'b1,{ADDR_WIDTH{1'b0}}};
+  a_in_range: assert property (same_cmd && ({1'b0,saved_base}+{1'b0,saved_len} <= DEPTH)
+                |-> addr>=saved_base && {1'b0,addr}<({1'b0,saved_base}+{1'b0,saved_len}));
+
+  c_done: cover property (same_cmd && done && !start);
+  c_one_word: cover property (same_cmd && done && saved_len==1 && !start);
+  c_stall_resume: cover property ((same_cmd && !start && !enable && beats>0)
+                                ##1 (same_cmd && !start && done));
+  c_last_address: cover property (same_cmd && done && !start && &addr);
+endmodule

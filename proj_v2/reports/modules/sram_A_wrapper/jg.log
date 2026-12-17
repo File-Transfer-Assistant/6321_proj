@@ -1,0 +1,414 @@
+# JasperGold verification results. Session metadata and runtime diagnostics omitted. Original line numbers retained.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+# RTL Lines: 112
+# RTL Instances: 3
+# Embedded Assumptions: 0
+# Embedded Assertions: 11
+# Embedded Covers: 13
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SUMMARY
+
+Properties Considered : 24
+assertions : 11
+- proven : 11 (100%)
+- bounded_proven (user) : 0 (0%)
+- bounded_proven (auto) : 0 (0%)
+- marked_proven : 0 (0%)
+- cex : 0 (0%)
+- ar_cex : 0 (0%)
+- undetermined : 0 (0%)
+- unknown : 0 (0%)
+- error : 0 (0%)
+covers : 13
+- unreachable : 0 (0%)
+
+- covered : 13 (100%)
+- ar_covered : 0 (0%)
+- undetermined : 0 (0%)
+- unknown : 0 (0%)
+- error : 0 (0%)
+
+
+
+
+
+
+Jasper Verification Results
+
+2024.06p002 64 bits for Linux64 3.10.0-1160.21.1.el7.x86_64
+
+
+Printed on: Wednesday, Dec16, 2026 05:21:27 PM EST
+
+
+
+
+RESULTS
+
+
+
+Name | Result | Engine | Bound | Time
+
+
+
+[1] sram_A_wrapper.i_sram_A_wrapper.a_read_decode proven PRE Infinite 0.000 s
+[2] sram_A_wrapper.i_sram_A_wrapper.a_write_decode proven PRE Infinite 0.000 s
+[3] sram_A_wrapper.i_sram_A_wrapper.a_read_pins proven PRE Infinite 0.000 s
+[4] sram_A_wrapper.i_sram_A_wrapper.a_read_pins:precondition1 covered N 1 0.000 s
+[5] sram_A_wrapper.i_sram_A_wrapper.a_write_pins proven PRE Infinite 0.000 s
+[6] sram_A_wrapper.i_sram_A_wrapper.a_write_pins:precondition1 covered Hp 1 0.027 s
+[7] sram_A_wrapper.i_sram_A_wrapper.a_idle proven PRE Infinite 0.000 s
+[8] sram_A_wrapper.i_sram_A_wrapper.a_idle:precondition1 covered Hp 1 0.054 s
+[9] sram_A_wrapper.i_sram_A_wrapper.a_conflict proven PRE Infinite 0.000 s
+[10] sram_A_wrapper.i_sram_A_wrapper.a_conflict:precondition1 covered PRE 1 0.000 s
+[11] sram_A_wrapper.i_sram_A_wrapper.a_address proven PRE Infinite 0.000 s
+[12] sram_A_wrapper.i_sram_A_wrapper.a_address:precondition1 covered N 1 0.000 s
+[13] sram_A_wrapper.i_sram_A_wrapper.a_payload proven PRE Infinite 0.000 s
+[14] sram_A_wrapper.i_sram_A_wrapper.a_payload:precondition1 covered Hp 1 0.027 s
+[15] sram_A_wrapper.i_sram_A_wrapper.a_read_valid proven PRE Infinite 0.000 s
+[16] sram_A_wrapper.i_sram_A_wrapper.a_read_valid:precondition1 covered N 1 0.000 s
+[17] sram_A_wrapper.i_sram_A_wrapper.a_write proven PRE Infinite 0.000 s
+[18] sram_A_wrapper.i_sram_A_wrapper.a_write:precondition1 covered Hp 1 0.027 s
+[19] sram_A_wrapper.i_sram_A_wrapper.a_no_spurious_valid proven PRE Infinite 0.000 s
+[20] sram_A_wrapper.i_sram_A_wrapper.a_no_spurious_valid:precondition1 covered PRE 1 0.000 s
+[21] sram_A_wrapper.i_sram_A_wrapper.c_read covered N 1 0.000 s
+[22] sram_A_wrapper.i_sram_A_wrapper.c_write covered Hp 1 0.027 s
+[23] sram_A_wrapper.i_sram_A_wrapper.c_conflict covered PRE 1 0.000 s
+[24] sram_A_wrapper.i_sram_A_wrapper.c_write_then_read covered Hp 3 0.080 s
+
+
+ASSUMPTIONS
+
+
+
+Name | Expression | Location | Status | Dependencies
+
+
+
+
+
+
+
+
+INFO (IPL016): Exiting the analysis session with status 0.

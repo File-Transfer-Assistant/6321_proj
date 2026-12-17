@@ -1,0 +1,42 @@
+module v_sram_A_wrapper (
+    input logic clk, rst_n, write_en, read_en, do_read, do_write, read_valid,
+    input logic CEN, WEN,
+    input logic [9:0] addr, addr_delayed,
+    input logic [31:0] write_data, write_data_delayed, read_data
+);
+    default clocking cb @(posedge clk); endclocking
+    default disable iff (!rst_n);
+
+    // Check the active-low SRAM pins in Jasper's cycle-based model.
+    a_read_decode: assert property (do_read == (read_en && !write_en));
+    a_write_decode: assert property (do_write == (write_en && !read_en));
+    a_read_pins: assert property (do_read |-> !CEN && WEN);
+    a_write_pins: assert property (do_write |-> !CEN && !WEN);
+    a_idle: assert property ((!read_en && !write_en) |-> CEN && WEN);
+    a_conflict: assert property ((read_en && write_en) |->
+                                 (!do_read && !do_write && CEN && WEN));
+    a_address: assert property (!CEN |-> addr_delayed == addr);
+    a_payload: assert property (do_write |-> write_data_delayed == write_data);
+
+    a_read_valid: assert property ((read_en && !write_en) |=> read_valid);
+    a_write: assert property ((!read_en && write_en) |=> !read_valid);
+    a_no_spurious_valid: assert property ((!read_en || write_en) |=> !read_valid);
+
+`ifdef CHECK_SRAM_A_READBACK
+    // Enabled only by the standalone full or projected readback runs.
+    // A synchronous read returns the previous cycle's write one clock later.
+    // Partition the proof by the upper address bits, with no restrictions
+    // on the input stream. The 64 disjoint ranges cover all 1024 words.
+    for (genvar bank=0; bank<64; bank++) begin : range_check
+      a_read_after_write: assert property (
+        (do_write && addr[9:4]==bank) ##1 (do_read && addr==$past(addr))
+        |=> read_valid && read_data==$past(write_data,2));
+    end
+    c_read_after_write: cover property (do_write ##1 (do_read && addr==$past(addr)) ##1 read_valid);
+`endif
+
+    c_read: cover property (do_read);
+    c_write: cover property (do_write);
+    c_conflict: cover property (read_en && write_en);
+    c_write_then_read: cover property (do_write ##1 do_read ##1 read_valid);
+endmodule
