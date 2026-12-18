@@ -1,0 +1,4 @@
+# Project results for sram_A_controller
+# Only selected verification outcomes are included.
+proven = 17
+covered = 81

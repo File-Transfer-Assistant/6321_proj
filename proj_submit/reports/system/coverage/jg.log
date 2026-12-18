@@ -1,0 +1,29 @@
+# Project results for coverage
+# Only selected verification outcomes are included.
+covered = 21
+unprocessed across reports = 352
+COVER PASS: 21 system scenarios and antecedents
+
+# Selected properties
+property	status	bound_or_depth
+cover_host.dut.i_system.a_legal_start:precondition1	covered	4
+cover_host.dut.i_system.a_no_restart:precondition1	covered	5
+cover_host.dut.i_system.a_stable_transaction_select:precondition1	covered	5
+cover_host.dut.i_system.a_hold_read_return:precondition1	covered	586
+cover_host.dut.i_system.a_mux_start:precondition1	covered	1
+cover_host.dut.i_system.a_mux_preload:precondition1	covered	3
+cover_host.dut.i_system.a_mux_runner:precondition1	covered	575
+cover_host.dut.i_system.a_owner:precondition1	covered	4
+cover_host.dut.i_system.a_model_before_use:precondition1	covered	573
+cover_host.dut.i_system.a_l2_completion:precondition1	covered	860
+cover_host.dut.i_system.a_l3_start:precondition1	covered	1118
+cover_host.dut.i_system.a_l2_before_l3:precondition1	covered	1211
+cover_host.dut.i_system.a_no_pending_access:precondition1	covered	604
+cover_host.dut.i_system.a_result_history:precondition1	covered	2399
+cover_host.dut.i_system.c_preload	covered	573
+cover_host.dut.i_system.c_l2_pass0	covered	858
+cover_host.dut.i_system.c_l2_pass1	covered	1114
+cover_host.dut.i_system.c_l3_first	covered	1211
+cover_host.dut.i_system.c_l3_last	covered	1603
+cover_host.dut.i_system.c_prediction	covered	2399
+cover_host.dut.i_system.c_new_round	covered	2402

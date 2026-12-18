@@ -1,0 +1,3 @@
+# Directed simulation results
+PLAN B PASS: L2 writes=196+196, unique=392, L3 reads=392+392
+Simulation time (ps) = 24025000

@@ -1,0 +1,5 @@
+# Project results for safety
+# Only selected verification outcomes are included.
+proven = 143
+unprocessed across reports = 603
+SYSTEM PASS: 81 control + 62 SRAM A assertions, 4 discharged assumptions

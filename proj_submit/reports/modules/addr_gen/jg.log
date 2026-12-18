@@ -1,0 +1,33 @@
+# Project results for addr_gen
+# Only selected verification outcomes are included.
+proven = 10
+covered = 13
+
+# Selected properties
+property	status	bound_or_depth
+Addr_Gen.i_addr_gen.as_valid_length:precondition1	covered	1
+Addr_Gen.i_addr_gen.a_start	proven	Infinite
+Addr_Gen.i_addr_gen.a_start:precondition1	covered	1
+Addr_Gen.i_addr_gen.a_increment	proven	Infinite
+Addr_Gen.i_addr_gen.a_increment:precondition1	covered	2
+Addr_Gen.i_addr_gen.a_stall	proven	Infinite
+Addr_Gen.i_addr_gen.a_stall:precondition1	covered	2
+Addr_Gen.i_addr_gen.a_done	proven	Infinite
+Addr_Gen.i_addr_gen.a_done:precondition1	covered	2
+Addr_Gen.i_addr_gen.a_idle	proven	Infinite
+Addr_Gen.i_addr_gen.a_idle:precondition1	covered	1
+Addr_Gen.i_addr_gen.a_address	proven	Infinite
+Addr_Gen.i_addr_gen.a_terminal_beat	proven	Infinite
+Addr_Gen.i_addr_gen.a_beat_count	proven	Infinite
+Addr_Gen.i_addr_gen.a_beat_count:precondition1	covered	2
+Addr_Gen.i_addr_gen.a_exact_completion	proven	Infinite
+Addr_Gen.i_addr_gen.a_exact_completion:precondition1	covered	2
+Addr_Gen.i_addr_gen.a_in_range	proven	Infinite
+Addr_Gen.i_addr_gen.a_in_range:precondition1	covered	2
+Addr_Gen.i_addr_gen.c_done	covered	2
+Addr_Gen.i_addr_gen.c_one_word	covered	2
+Addr_Gen.i_addr_gen.c_stall_resume	covered	4
+Addr_Gen.i_addr_gen.c_last_address	covered	2
+
+# Assumptions
+Addr_Gen.i_addr_gen.as_valid_length

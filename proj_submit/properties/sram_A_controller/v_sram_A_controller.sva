@@ -1,0 +1,77 @@
+module v_sram_A_controller (
+  input logic clk, pass_id, read_mode, write_mode,
+  input logic [2:0] layer_sel,
+  input logic [1:0] data_sel,
+  input logic [9:0] base_addr, length
+);
+
+  default clocking cb @(posedge clk); endclocking
+
+  // SRAM A word ranges are CFG 0-47, WT 48-560 and DATA 561-952.
+  // Both L2 passes use base 561. The stride is applied after decoding.
+  localparam [2:0] PRE = 0, L1 = 1, L2 = 2, L3 = 3, FC = 4;
+  localparam [1:0] CFG = 0, WT = 1, DATA = 2;
+  localparam [1:0] RD = 2'b10, WR = 2'b01;
+
+  wire [21:0] decoded = {read_mode, write_mode, base_addr, length};
+  wire [10:0] end_exclusive = {1'b0, base_addr} + {1'b0, length};
+  wire legal = (layer_sel <= FC && data_sel <= WT) ||
+               ((layer_sel == L2 || layer_sel == L3) && data_sel == DATA);
+
+  a_pre_cfg: assert property (
+    layer_sel == PRE && data_sel == CFG |-> decoded == {WR, 10'd0, 10'd48}
+  );
+  a_pre_wt:  assert property (
+    layer_sel == PRE && data_sel == WT |-> decoded == {WR, 10'd48, 10'd513}
+  );
+
+  a_l1_cfg:  assert property (layer_sel == L1 && data_sel == CFG |-> decoded == {RD, 10'd0, 10'd9});
+  a_l1_wt:   assert property (layer_sel == L1 && data_sel == WT |-> decoded == {RD, 10'd48, 10'd9});
+
+  a_l2_cfg:  assert property (
+    layer_sel == L2 && data_sel == CFG |->
+      decoded == {RD, (pass_id ? 10'd18 : 10'd9), 10'd9}
+  );
+  a_l2_wt:   assert property (
+    layer_sel == L2 && data_sel == WT |->
+      decoded == {RD, (pass_id ? 10'd93 : 10'd57), 10'd36}
+  );
+  a_l2_data: assert property (
+    layer_sel == L2 && data_sel == DATA |-> decoded == {WR, 10'd561, 10'd196}
+  );
+
+  a_l3_cfg:  assert property (
+    layer_sel == L3 && data_sel == CFG |->
+      decoded == {RD, (pass_id ? 10'd36 : 10'd27), 10'd9}
+  );
+  a_l3_wt:   assert property (
+    layer_sel == L3 && data_sel == WT |->
+      decoded == {RD, (pass_id ? 10'd201 : 10'd129), 10'd72}
+  );
+  a_l3_data: assert property (
+    layer_sel == L3 && data_sel == DATA |-> decoded == {RD, 10'd561, 10'd392}
+  );
+
+  a_fc_cfg:  assert property (
+    layer_sel == FC && data_sel == CFG |-> decoded == {RD, 10'd45, 10'd3}
+  );
+  a_fc_wt:   assert property (
+    layer_sel == FC && data_sel == WT |-> decoded == {RD, 10'd273, 10'd288}
+  );
+
+  a_reject_invalid: assert property (!legal |-> decoded == '0);
+  a_legal_mode: assert property (legal |-> (read_mode ^ write_mode) && length != 0);
+  a_cfg_partition: assert property (legal && data_sel == CFG |-> end_exclusive <= 48);
+  a_wt_partition: assert property (
+    legal && data_sel == WT |-> base_addr >= 48 && end_exclusive <= 561
+  );
+  a_data_partition: assert property (
+    legal && data_sel == DATA |->
+      base_addr >= 561 && ({1'b0, base_addr} + (write_mode ? {length, 1'b0} : {1'b0, length})) <= 953
+  );
+
+  // Exercise all 64 input combinations, including the reserved commands.
+  for (genvar k = 0; k < 64; k++) begin : tuple
+    c_reachable: cover property ({layer_sel, data_sel, pass_id} == k);
+  end
+endmodule

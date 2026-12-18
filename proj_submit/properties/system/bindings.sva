@@ -1,0 +1,56 @@
+bind system_top v_control_subsystem i_control (
+  .clk              (core_clk),
+  .rst_n            (rst_n),
+  .predict_valid    (predict_valid),
+
+  .runner_start     (runner_start),
+  .runner_busy      (u_runner.busy),
+  .runner_done      (runner_done),
+  .runner_layer_sel (runner_layer_sel),
+  .runner_is_fc     (runner_is_fc),
+  .runner_pass_id   (runner_pass_id),
+
+  .top_a_start      (top_sram_a_start),
+  .top_a_layer      (top_sram_a_layer_sel),
+  .top_a_data       (top_sram_a_data_sel),
+
+  .run_a_start      (run_sram_a_start),
+  .run_a_layer      (run_sram_a_layer_sel),
+  .run_a_data       (run_sram_a_data_sel),
+  .run_a_pass       (run_sram_a_pass_id),
+  .sram_a_done      (sram_a_done),
+
+  .issued           (u_top_fsm.i_top_fsm.request_pending),
+  .accepted         (u_runner.i_runner.pending),
+  .command_ok       (u_runner.i_runner.command_ok)
+);
+
+bind system_top v_system i_system (
+  .clk           (core_clk),
+  .rst_n         (rst_n),
+  .predict_valid (predict_valid),
+
+  .runner_start  (runner_start),
+  .runner_done   (runner_done),
+  .is_fc         (runner_is_fc),
+  .layer         (runner_layer_sel),
+  .pass          (runner_pass_id),
+
+  .top_req       (top_sram_a_start),
+  .run_req       (run_sram_a_start),
+  .preload_mode  (preload_mode),
+  .top_cmd       ({top_sram_a_layer_sel, top_sram_a_data_sel, 1'b0}),
+  .run_cmd       ({run_sram_a_layer_sel, run_sram_a_data_sel, run_sram_a_pass_id}),
+
+  .start         (sram_a_start),
+  .busy          (u_sram_a.busy),
+  .done          (sram_a_done),
+  .data_last     (sram_a_data_last),
+  .layer_sel     (sram_a_layer_sel),
+  .data_sel      (sram_a_data_sel),
+  .pass_id       (sram_a_pass_id),
+
+  .cen_n         (u_sram_a.u_sram_A_wrapper.CEN),
+  .wen_n         (u_sram_a.u_sram_A_wrapper.WEN),
+  .pin_addr      (u_sram_a.u_sram_A_wrapper.addr_delayed)
+);

@@ -1,0 +1,36 @@
+// Use the standalone decode checks on the controller inside top_sram_A.
+bind top_sram_A v_sram_A_controller i_controller (
+  .clk        (clk),
+  .layer_sel  (layer_sel),
+  .data_sel   (data_sel),
+  .pass_id    (pass_id),
+  .base_addr  (base_addr),
+  .length     (length),
+  .read_mode  (read_mode),
+  .write_mode (write_mode)
+);
+
+bind top_sram_A v_sram_A_subsystem i_memory (
+  .clk        (clk),
+  .rst_n      (rst_n),
+  .start      (start),
+  .busy       (busy),
+  .done       (done),
+  .dut_count  (counter_val),
+  .layer_sel  (layer_sel),
+  .data_sel   (data_sel),
+  .pass_id    (pass_id),
+  .base_addr  (base_addr),
+  .length     (length),
+  .read_mode  (read_mode),
+  .write_mode (write_mode),
+  .data_ready (data_ready),
+  .data_valid (data_valid),
+  .data_last  (data_last),
+  .pool_ready (pool_ready),
+  .pool_valid (pool_valid),
+
+  .cen_n      (u_sram_A_wrapper.CEN),
+  .wen_n      (u_sram_A_wrapper.WEN),
+  .pin_addr   (u_sram_A_wrapper.addr_delayed)
+);

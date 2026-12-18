@@ -1,0 +1,14 @@
+# Project results for coverage
+# Only selected verification outcomes are included.
+covered = 21
+unprocessed across reports = 352
+COVER PASS: 21 system scenarios and antecedents
+
+property	status	bound_or_depth
+cover_host.dut.i_system.c_preload	covered	573
+cover_host.dut.i_system.c_l2_pass0	covered	858
+cover_host.dut.i_system.c_l2_pass1	covered	1114
+cover_host.dut.i_system.c_l3_first	covered	1211
+cover_host.dut.i_system.c_l3_last	covered	1603
+cover_host.dut.i_system.c_prediction	covered	2399
+cover_host.dut.i_system.c_new_round	covered	2402

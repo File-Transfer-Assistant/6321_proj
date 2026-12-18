@@ -1,0 +1,4 @@
+# Project results for addr_gen
+# Only selected verification outcomes are included.
+proven = 10
+covered = 13

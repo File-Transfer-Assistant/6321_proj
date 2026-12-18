@@ -1,0 +1,10 @@
+bind controller_formal v_sram_A_controller i_controller (
+  .clk        (clk),
+  .layer_sel  (layer_sel),
+  .data_sel   (data_sel),
+  .pass_id    (pass_id),
+  .base_addr  (base_addr),
+  .length     (length),
+  .read_mode  (read_mode),
+  .write_mode (write_mode)
+);

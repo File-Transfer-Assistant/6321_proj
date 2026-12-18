@@ -1,0 +1,12 @@
+# Project results for sram_A_subsystem
+# Only selected verification outcomes are included.
+proven = 62
+covered = 129
+unreachable = 5
+
+property	status	bound_or_depth
+top_sram_A.u_addr_gen.i_addr_gen.c_one_word	unreachable	Infinite
+top_sram_A.u_addr_gen.i_addr_gen.c_last_address	unreachable	Infinite
+top_sram_A.u_sram_A_wrapper.i_sram_A_wrapper.a_conflict:precondition1	unreachable	Infinite
+top_sram_A.u_sram_A_wrapper.i_sram_A_wrapper.c_conflict	unreachable	Infinite
+top_sram_A.u_sram_A_wrapper.i_sram_A_wrapper.c_write_then_read	unreachable	Infinite

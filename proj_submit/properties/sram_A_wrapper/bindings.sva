@@ -1,0 +1,15 @@
+bind sram_A_wrapper v_sram_A_wrapper i_sram_A_wrapper (
+  .clk                (clk),
+  .rst_n              (rst_n),
+  .write_en           (write_en),
+  .read_en            (read_en),
+  .do_read            (do_read),
+  .do_write           (do_write),
+  .read_valid         (read_valid),
+  .CEN                (CEN),
+  .WEN                (WEN),
+  .addr               (addr),
+  .addr_delayed       (addr_delayed),
+  .write_data         (write_data),
+  .write_data_delayed (write_data_delayed)
+);

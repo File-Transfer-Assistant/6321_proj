@@ -1,0 +1,31 @@
+# Project results for sram_A_wrapper
+# Only selected verification outcomes are included.
+proven = 11
+covered = 13
+
+# Selected properties
+property	status	bound_or_depth
+sram_A_wrapper.i_sram_A_wrapper.a_read_decode	proven	Infinite
+sram_A_wrapper.i_sram_A_wrapper.a_write_decode	proven	Infinite
+sram_A_wrapper.i_sram_A_wrapper.a_read_pins	proven	Infinite
+sram_A_wrapper.i_sram_A_wrapper.a_read_pins:precondition1	covered	1
+sram_A_wrapper.i_sram_A_wrapper.a_write_pins	proven	Infinite
+sram_A_wrapper.i_sram_A_wrapper.a_write_pins:precondition1	covered	1
+sram_A_wrapper.i_sram_A_wrapper.a_idle	proven	Infinite
+sram_A_wrapper.i_sram_A_wrapper.a_idle:precondition1	covered	1
+sram_A_wrapper.i_sram_A_wrapper.a_conflict	proven	Infinite
+sram_A_wrapper.i_sram_A_wrapper.a_conflict:precondition1	covered	1
+sram_A_wrapper.i_sram_A_wrapper.a_address	proven	Infinite
+sram_A_wrapper.i_sram_A_wrapper.a_address:precondition1	covered	1
+sram_A_wrapper.i_sram_A_wrapper.a_payload	proven	Infinite
+sram_A_wrapper.i_sram_A_wrapper.a_payload:precondition1	covered	1
+sram_A_wrapper.i_sram_A_wrapper.a_read_valid	proven	Infinite
+sram_A_wrapper.i_sram_A_wrapper.a_read_valid:precondition1	covered	1
+sram_A_wrapper.i_sram_A_wrapper.a_write	proven	Infinite
+sram_A_wrapper.i_sram_A_wrapper.a_write:precondition1	covered	1
+sram_A_wrapper.i_sram_A_wrapper.a_no_spurious_valid	proven	Infinite
+sram_A_wrapper.i_sram_A_wrapper.a_no_spurious_valid:precondition1	covered	1
+sram_A_wrapper.i_sram_A_wrapper.c_read	covered	1
+sram_A_wrapper.i_sram_A_wrapper.c_write	covered	1
+sram_A_wrapper.i_sram_A_wrapper.c_conflict	covered	1
+sram_A_wrapper.i_sram_A_wrapper.c_write_then_read	covered	3

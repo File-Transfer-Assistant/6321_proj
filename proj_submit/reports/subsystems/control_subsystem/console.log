@@ -1,0 +1,4 @@
+# Project results for control_subsystem
+# Only selected verification outcomes are included.
+proven = 67
+covered = 79

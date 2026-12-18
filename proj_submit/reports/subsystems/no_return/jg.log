@@ -1,0 +1,13 @@
+# Project results for no_return
+# Only selected verification outcomes are included.
+cex = 1
+unprocessed across reports = 194
+
+# Selected properties
+property	status	bound_or_depth
+top_sram_A.i_memory.a_read_completion	cex	5
+
+# Assumptions
+top_sram_A.i_top_sram_A.as_stable_transaction_select
+top_sram_A.i_memory.as_legal_start
+top_sram_A.i_memory.as_no_restart

@@ -1,0 +1,4 @@
+# Project results for sram_A_wrapper
+# Only selected verification outcomes are included.
+proven = 11
+covered = 13

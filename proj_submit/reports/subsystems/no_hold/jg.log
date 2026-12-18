@@ -1,0 +1,13 @@
+# Project results for no_hold
+# Only selected verification outcomes are included.
+cex = 1
+unprocessed across reports = 194
+
+# Selected properties
+property	status	bound_or_depth
+top_sram_A.i_memory.a_word_address	cex	2
+
+# Assumptions
+top_sram_A.i_memory.as_legal_start
+top_sram_A.i_memory.as_no_restart
+top_sram_A.i_memory.as_hold_read_return

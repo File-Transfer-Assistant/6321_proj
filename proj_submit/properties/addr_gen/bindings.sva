@@ -1,0 +1,12 @@
+bind Addr_Gen v_addr_gen #(.ADDR_WIDTH(ADDR_WIDTH)) i_addr_gen (
+  .clk       (clk),
+  .rst_n     (rst_n),
+  .start     (start),
+  .enable    (enable),
+  .length    (length),
+  .base_addr (base_addr),
+  .addr      (addr),
+  .running   (running),
+  .counter   (counter),
+  .done      (done)
+);

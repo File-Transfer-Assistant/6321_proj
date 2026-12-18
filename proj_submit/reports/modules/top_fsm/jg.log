@@ -1,0 +1,60 @@
+# Project results for top_fsm
+# Only selected verification outcomes are included.
+proven = 23
+covered = 27
+
+# Selected properties
+property	status	bound_or_depth
+top_fsm.i_top_fsm.asm_done_matches_pending_request:precondition1	covered	11
+top_fsm.i_top_fsm.a_no_overlapping_requests	proven	Infinite
+top_fsm.i_top_fsm.a_no_overlapping_requests:precondition1	covered	3
+top_fsm.i_top_fsm.a_command_order	proven	Infinite
+top_fsm.i_top_fsm.a_command_order:precondition1	covered	3
+top_fsm.i_top_fsm.a_command_stable	proven	Infinite
+top_fsm.i_top_fsm.a_command_stable:precondition1	covered	3
+top_fsm.i_top_fsm.a_start_pulse	proven	Infinite
+top_fsm.i_top_fsm.a_start_pulse:precondition1	covered	3
+top_fsm.i_top_fsm.a_loaded_before_run	proven	Infinite
+top_fsm.i_top_fsm.a_loaded_before_run:precondition1	covered	3
+top_fsm.i_top_fsm.a_l3_starts_after_both_l2_passes	proven	Infinite
+top_fsm.i_top_fsm.a_l3_starts_after_both_l2_passes:precondition1	covered	19
+top_fsm.i_top_fsm.a_fc_to_result	proven	Infinite
+top_fsm.i_top_fsm.a_fc_to_result:precondition1	covered	21
+top_fsm.i_top_fsm.a_prediction_order	proven	Infinite
+top_fsm.i_top_fsm.a_prediction_order:precondition1	covered	21
+top_fsm.i_top_fsm.a_prediction_pulse	proven	Infinite
+top_fsm.i_top_fsm.a_prediction_pulse:precondition1	covered	21
+top_fsm.i_top_fsm.a_state_range	proven	Infinite
+top_fsm.i_top_fsm.a_idle_path	proven	Infinite
+top_fsm.i_top_fsm.a_idle_path:precondition1	covered	1
+top_fsm.i_top_fsm.a_cfg_path	proven	Infinite
+top_fsm.i_top_fsm.a_cfg_path:precondition1	covered	2
+top_fsm.i_top_fsm.a_cfg_wait	proven	Infinite
+top_fsm.i_top_fsm.a_cfg_wait:precondition1	covered	2
+top_fsm.i_top_fsm.a_wt_path	proven	Infinite
+top_fsm.i_top_fsm.a_wt_path:precondition1	covered	2
+top_fsm.i_top_fsm.a_wt_wait	proven	Infinite
+top_fsm.i_top_fsm.a_wt_wait:precondition1	covered	2
+top_fsm.i_top_fsm.a_ready_path	proven	Infinite
+top_fsm.i_top_fsm.a_ready_path:precondition1	covered	2
+top_fsm.i_top_fsm.a_issue_on_entry	proven	Infinite
+top_fsm.i_top_fsm.a_issue_on_entry:precondition1	covered	2
+top_fsm.i_top_fsm.a_wait_runner	proven	Infinite
+top_fsm.i_top_fsm.a_wait_runner:precondition1	covered	2
+top_fsm.i_top_fsm.a_advance_runner	proven	Infinite
+top_fsm.i_top_fsm.a_advance_runner:precondition1	covered	2
+top_fsm.i_top_fsm.a_argmax_path	proven	Infinite
+top_fsm.i_top_fsm.a_argmax_path:precondition1	covered	21
+top_fsm.i_top_fsm.a_preload_legal	proven	Infinite
+top_fsm.i_top_fsm.a_preload_legal:precondition1	covered	3
+top_fsm.i_top_fsm.a_preload_pulse	proven	Infinite
+top_fsm.i_top_fsm.a_preload_pulse:precondition1	covered	3
+top_fsm.i_top_fsm.a_preload_finish	proven	Infinite
+top_fsm.i_top_fsm.a_preload_finish:precondition1	covered	3
+top_fsm.i_top_fsm.c_l3_pass0_start	covered	19
+top_fsm.i_top_fsm.c_prediction	covered	21
+top_fsm.i_top_fsm.c_repeat	covered	29
+top_fsm.i_top_fsm.c_reload	covered	21
+
+# Assumptions
+top_fsm.i_top_fsm.asm_done_matches_pending_request

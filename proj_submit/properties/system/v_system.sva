@@ -1,0 +1,96 @@
+// Check task order against the requests and accesses seen at SRAM A.
+module v_system (
+  input wire clk, rst_n, predict_valid,
+
+  // Task interface between the top FSM and the runner.
+  input wire runner_start, runner_done, is_fc, pass,
+  input wire [1:0] layer,  // Runner IDs 0, 1 and 2 select L1, L2 and L3
+
+  // Requests on either side of the SRAM A mux.
+  input wire top_req, run_req, preload_mode,
+  input wire [5:0] top_cmd, run_cmd,
+  input wire start, busy, done, data_last, pass_id,
+  input wire [2:0] layer_sel,  // 0 for preload, 1 through 4 for L1 through FC
+  input wire [1:0] data_sel,
+
+  input wire cen_n, wen_n,     // Active-low chip and write enables
+  input wire [9:0] pin_addr    // Word address at the SRAM pins
+);
+
+  default clocking cb @(posedge clk); endclocking
+  default disable iff (!rst_n);
+
+  localparam [2:0] PRE = 0, L1 = 1, L2 = 2, L3 = 3, FC = 4;
+  localparam [1:0] CFG = 0, WT = 1, DATA = 2;
+
+  wire [2:0] stage_id = is_fc ? FC : {1'b0, layer} + 3'd1;
+  wire [5:0] sel = {layer_sel, data_sel, pass_id};
+  wire legal_cmd = (layer_sel <= FC && data_sel <= WT) ||
+                   ((layer_sel == L2 || layer_sel == L3) && data_sel == DATA);
+
+  wire write_pin = !cen_n && !wen_n;
+  wire read_pin  = !cen_n && wen_n;
+  wire l2_end    = write_pin && done && layer_sel == L2 && data_sel == DATA &&
+                   pin_addr == (pass_id ? 952 : 951);
+  wire l3_read   = read_pin && layer_sel == L3 && data_sel == DATA;
+
+  // A new CFG request invalidates both segments. Set each flag only
+  // when done coincides with a write to the last address of that segment.
+  logic cfg_written, wt_written;
+  logic [1:0] l2_written;
+
+  always @(posedge clk or negedge rst_n) begin
+    if (!rst_n) begin
+      cfg_written <= 0;
+      wt_written  <= 0;
+    end else if (top_req && top_cmd[2:1] == CFG) begin
+      cfg_written <= 0;
+      wt_written  <= 0;
+    end else if (write_pin && done && layer_sel == PRE) begin
+      if (data_sel == CFG && pin_addr == 47) cfg_written <= 1;
+      if (data_sel == WT && pin_addr == 560) wt_written <= 1;
+    end
+  end
+
+  // Start fresh at L1. The SRAM checker proves the count and stride behind each bit.
+  always @(posedge clk or negedge rst_n) begin
+    if (!rst_n)
+      l2_written <= 0;
+    else if (runner_start && stage_id == L1)
+      l2_written <= 0;
+    else if (l2_end)
+      l2_written[pass_id] <= 1;
+  end
+
+  // The memory proof reuses these four assertions as assumptions.
+  a_legal_start: assert property (start |-> legal_cmd);
+  a_no_restart: assert property (busy |-> !start);
+  a_stable_transaction_select: assert property (busy |-> $stable(sel));
+  a_hold_read_return: assert property (data_last |-> $stable(sel));
+
+  // The mux forwards each request with a one-cycle delay.
+  a_mux_start: assert property (1'b1 |=> start == $past(top_req || run_req));
+  a_mux_preload: assert property (top_req |=> start && preload_mode && sel == $past(top_cmd));
+  a_mux_runner: assert property (run_req |=> start && !preload_mode && sel == $past(run_cmd));
+  a_owner: assert property (
+    start |-> (preload_mode ? layer_sel == PRE : (layer_sel == stage_id && pass_id == pass))
+  );
+
+  // Check each task and prediction against writes from the current inference.
+  a_model_before_use: assert property (runner_start || read_pin |-> cfg_written && wt_written);
+  a_l2_completion: assert property (runner_done && stage_id == L2 |-> l2_written[pass]);
+  a_l3_start: assert property (runner_start && stage_id == L3 |-> &l2_written);
+  a_l2_before_l3: assert property (l3_read |-> &l2_written);
+  a_no_pending_access: assert property (runner_done |-> !busy && !start && !data_last);
+  a_result_history: assert property (predict_valid |-> (&l2_written) && !busy && !start);
+
+  c_preload: cover property (runner_start && stage_id == L1 && cfg_written && wt_written);
+  c_l2_pass0: cover property (l2_end && !pass_id);
+  c_l2_pass1: cover property (l2_end && pass_id && l2_written[0]);
+  c_l3_first: cover property (l3_read && pin_addr == 561 && (&l2_written));
+  c_l3_last: cover property ((l3_read && pin_addr == 952) ##1 (data_last && done));
+  c_prediction: cover property (predict_valid && (&l2_written));
+  c_new_round: cover property (
+    predict_valid ##[1:6] (runner_start && stage_id == L1) ##1 (l2_written == 0)
+  );
+endmodule

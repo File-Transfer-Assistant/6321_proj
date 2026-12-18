@@ -1,0 +1,7 @@
+# Project results for no_legal
+# Only selected verification outcomes are included.
+cex = 1
+unprocessed across reports = 194
+
+property	status	bound_or_depth
+top_sram_A.u_addr_gen.i_addr_gen.a_valid_length	cex	1

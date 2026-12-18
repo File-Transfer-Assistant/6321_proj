@@ -1,0 +1,13 @@
+# Project results for no_legal
+# Only selected verification outcomes are included.
+cex = 1
+unprocessed across reports = 194
+
+# Selected properties
+property	status	bound_or_depth
+top_sram_A.u_addr_gen.i_addr_gen.a_valid_length	cex	1
+
+# Assumptions
+top_sram_A.i_top_sram_A.as_stable_transaction_select
+top_sram_A.i_memory.as_no_restart
+top_sram_A.i_memory.as_hold_read_return

@@ -1,0 +1,4 @@
+# Project results for top_fsm
+# Only selected verification outcomes are included.
+proven = 23
+covered = 27
